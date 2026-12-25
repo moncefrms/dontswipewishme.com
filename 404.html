@@ -2,6 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>
+// Liens directs vers la version web (ex. /app/live) : on recharge l'app, qui reprend la bonne page.
+if (location.pathname.indexOf('/app/') === 0) location.replace('/app/?p=' + encodeURIComponent(location.pathname + location.search));
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Page introuvable · WISH ME</title>
 <meta name="description" content="Page introuvable.">
