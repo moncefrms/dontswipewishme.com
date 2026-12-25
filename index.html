@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WISH ME · Ne swipe plus. Fais un vœu.</title>
-<meta name="description" content="Décris la personne que tu veux rencontrer. À 18h, notre IA te présente quelqu’un. 7 jours pour vous voir en vrai.">
+<title>WISH ME · Stop swiping. Make a wish.</title>
+<meta name="description" content="Describe the person you want to meet. At 6 pm, our AI introduces you to someone. 7 days to meet in real life.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://dontswipewishme.com/">
-<meta property="og:title" content="WISH ME · Ne swipe plus. Fais un vœu.">
-<meta property="og:description" content="Décris la personne que tu veux rencontrer. À 18h, quelqu’un. 7 jours pour vous voir en vrai.">
+<meta property="og:title" content="WISH ME · Stop swiping. Make a wish.">
+<meta property="og:description" content="Describe the person you want to meet. At 6 pm, someone. 7 days to meet in real life.">
 <meta property="og:url" content="https://dontswipewishme.com/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://dontswipewishme.com/img/home.jpg">
+<meta property="og:image" content="https://dontswipewishme.com/img/home-en.jpg">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/home.css">
@@ -20,111 +20,149 @@
 
 <header class="bar">
   <a class="mark" href="/">WISH ME</a>
-  <a class="bar-cta" href="/app/">Essayer</a>
+  <a class="bar-cta" href="/app/" data-i18n="try">Try it</a>
 </header>
 
 <main>
 
-<!-- Accroche : titre, boutons, puis l'iPhone en 3D qui se redresse au défilement -->
+<!-- Accroche -->
 <section class="hero" id="hero">
   <div class="glow" aria-hidden="true"></div>
-  <p class="eyebrow" data-intro>Paris · Rencontres en vrai</p>
   <h1 class="title">
-    <span class="line"><span data-intro>Ne swipe plus.</span></span>
-    <span class="line"><span class="soft" data-intro>Fais un vœu.</span></span>
+    <span class="line"><span data-intro data-i18n="title1">Stop swiping.</span></span>
+    <span class="line"><span class="soft" data-intro data-i18n="title2">Make a wish.</span></span>
   </h1>
-  <p class="lead" data-intro>Décris la personne que tu veux rencontrer. À 18h, quelqu’un. 7 jours pour vous voir en vrai.</p>
+  <p class="lead" data-intro data-i18n="lead">Describe the person you want to meet. At 6 pm, we introduce you to someone. You have 7 days to meet in real life.</p>
   <div class="ctas" data-intro>
-    <a class="btn" href="/app/">Créer mon compte</a>
+    <a class="btn" href="/app/" data-i18n="create">Create my account</a>
     <span class="store" aria-disabled="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span><small>Bientôt sur</small>App Store</span>
+      <span><small data-i18n="soon">Coming soon on</small>App Store</span>
     </span>
   </div>
   <div class="stage" data-intro>
-    <div class="device hero-device">
-      <div class="screen"><i class="island"></i><img src="/img/home.jpg" alt="WISH ME : le vœu du jour et le décompte jusqu’à 18h" width="617" height="1100"></div>
+    <div class="device hero-device"><div class="screen"><div class="sb"></div><img data-shot-src="home" src="/img/home-en.jpg" alt="" width="691" height="1498"></div></div>
+  </div>
+</section>
+
+<!-- À ton tour : le visiteur écrit son vœu -->
+<section class="mywish" id="mywish">
+  <h2 class="reveal" data-i18n="wishTitle">Your turn.<br>Make a wish.</h2>
+  <form class="wishbox reveal" data-wishform>
+    <textarea name="wish" rows="3" maxlength="600" data-i18n-ph="wishPh" placeholder="Someone funny who loves walking around Paris at night…" aria-label="Your wish"></textarea>
+    <button type="submit" class="btn" data-i18n="wishBtn">Make my wish</button>
+    <p class="note" data-i18n="wishNote">Only you will read it.</p>
+  </form>
+  <div class="wishdone" data-wishdone hidden>
+    <p class="quote" data-wishquote></p>
+    <h3 data-i18n="doneTitle">Your wish is ready.</h3>
+    <p class="lead" data-i18n="doneText">Finish signing up to see who matches it tonight at 6 pm.</p>
+    <div class="ctas">
+      <a class="btn" href="/app/" data-i18n="finish">Finish signing up</a>
+      <span class="store" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><small data-i18n="soon">Coming soon on</small>App Store</span>
+      </span>
     </div>
   </div>
 </section>
 
-<!-- Manifeste : les mots s'allument un à un -->
-<section class="manifesto" id="manifesto">
-  <p class="words">Des heures à swiper. Des dizaines de matchs. Personne en vrai. <em>On a tout enlevé, sauf la rencontre.</em></p>
-</section>
-
-<!-- Trois écrans qui s'ouvrent en éventail -->
-<section class="fan" id="fan">
-  <h2>Une app. Trois façons<br>de rencontrer.</h2>
-  <div class="fan-stage">
-    <div class="device fan-device" data-fan="left"><div class="screen"><i class="island"></i><img src="/img/live.jpg" alt="Live : une conversation en direct" loading="lazy"></div></div>
-    <div class="device fan-device" data-fan="right"><div class="screen"><i class="island"></i><img src="/img/groups.jpg" alt="Groupes" loading="lazy"></div></div>
-    <div class="device fan-device" data-fan="center"><div class="screen"><i class="island"></i><img src="/img/home.jpg" alt="Le vœu du jour" loading="lazy"></div></div>
+<!-- La note de compatibilité -->
+<section class="compat" id="compat">
+  <h2 class="reveal" data-i18n="compatTitle">Your compatibility,<br>in one number.</h2>
+  <p class="lead reveal" data-i18n="compatLead">Every person comes with a compatibility score, built from your profile, your answers and theirs. You know right away how well you match.</p>
+  <div class="compat-card">
+    <div class="ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" class="ring-bg"/>
+        <circle cx="100" cy="100" r="88" class="ring-fg" data-ring/>
+      </svg>
+      <div class="ring-label"><b><span data-count>0</span>%</b><small data-i18n="compatible">compatible</small></div>
+    </div>
+    <ul class="crit">
+      <li><span data-i18n="c1">Values</span><em data-to="92">0%</em><i><s data-bar="92"></s></i></li>
+      <li><span data-i18n="c2">Personality</span><em data-to="85">0%</em><i><s data-bar="85"></s></i></li>
+      <li><span data-i18n="c3">What you’re looking for</span><em data-to="90">0%</em><i><s data-bar="90"></s></i></li>
+      <li><span data-i18n="c4">Lifestyle</span><em data-to="81">0%</em><i><s data-bar="81"></s></i></li>
+      <li><span data-i18n="c5">Plans</span><em data-to="92">0%</em><i><s data-bar="92"></s></i></li>
+    </ul>
   </div>
-  <div class="fan-labels"><span>Live</span><span>Le vœu</span><span>Groupes</span></div>
 </section>
 
-<!-- Le récit en trois temps, l'écran tourne entre chaque étape -->
+<!-- Manifeste -->
+<section class="manifesto" id="manifesto">
+  <p class="words" data-i18n-html="manifesto">Hours of swiping. Dozens of matches. Nobody in real life. <em>We removed everything but the meeting.</em></p>
+</section>
+
+<!-- Éventail -->
+<section class="fan" id="fan">
+  <h2 data-i18n-html="fanTitle">One app. Three ways<br>to meet.</h2>
+  <div class="fan-stage">
+    <div class="device fan-device" data-fan="left"><div class="screen"><div class="sb"></div><img data-shot-src="live" src="/img/live-en.jpg" alt="" loading="lazy"></div></div>
+    <div class="device fan-device" data-fan="right"><div class="screen"><div class="sb"></div><img data-shot-src="groups" src="/img/groups-en.jpg" alt="" loading="lazy"></div></div>
+    <div class="device fan-device" data-fan="center"><div class="screen"><div class="sb"></div><img data-shot-src="home" src="/img/home-en.jpg" alt="" loading="lazy"></div></div>
+  </div>
+  <div class="fan-labels"><span>Live</span><span data-i18n="tabWish">Wish</span><span data-i18n="tabGroups">Groups</span></div>
+</section>
+
+<!-- Récit -->
 <section class="story" id="story">
   <div class="story-inner">
     <div class="steps-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <div class="story-device-wrap">
       <div class="device story-device">
         <div class="screen">
-          <i class="island"></i>
-          <img class="shot" data-shot="0" src="/img/home.jpg" alt="Le vœu du jour" loading="lazy">
-          <img class="shot" data-shot="1" src="/img/live.jpg" alt="Une conversation Live" loading="lazy">
-          <img class="shot" data-shot="2" src="/img/groups.jpg" alt="Rejoindre un groupe" loading="lazy">
+          <div class="sb"></div>
+          <div class="shots">
+            <img class="shot" data-shot="0" data-shot-src="home" src="/img/home-en.jpg" alt="" loading="lazy">
+            <img class="shot" data-shot="1" data-shot-src="live" src="/img/live-en.jpg" alt="" loading="lazy">
+            <img class="shot" data-shot="2" data-shot-src="groups" src="/img/groups-en.jpg" alt="" loading="lazy">
+          </div>
         </div>
       </div>
     </div>
     <div class="story-texts">
-      <article class="story-text" data-text="0"><span class="num">01</span><h2>Un vœu.</h2><p>Écris la personne que tu veux rencontrer, avec tes mots. Personne d’autre ne le lira.</p></article>
-      <article class="story-text" data-text="1"><span class="num">02</span><h2>D’ici là, Live.</h2><p>Un bouton, et tu parles avec quelqu’un de compatible, connecté en même temps que toi.</p></article>
-      <article class="story-text" data-text="2"><span class="num">03</span><h2>Ou en groupe.</h2><p>Trois personnes ou plus qui cherchent la même chose que toi. On discute, puis on se retrouve.</p></article>
+      <article class="story-text" data-text="0"><span class="num">01</span><h2 data-i18n="s1t">A wish.</h2><p data-i18n="s1p">Write who you want to meet, in your own words. No one else will read it.</p></article>
+      <article class="story-text" data-text="1"><span class="num">02</span><h2 data-i18n="s2t">Meanwhile, Live.</h2><p data-i18n="s2p">One tap and you’re talking with someone compatible who’s online right now. Your score shows up first.</p></article>
+      <article class="story-text" data-text="2"><span class="num">03</span><h2 data-i18n="s3t">Or as a group.</h2><p data-i18n="s3p">Three or more people looking for the same thing as you, each with their score. Chat, then meet up.</p></article>
     </div>
   </div>
 </section>
 
 <!-- 18h -->
 <section class="six" id="six">
-  <p class="eyebrow reveal">Chaque soir</p>
-  <h2 class="six-title reveal">18h.</h2>
-  <p class="lead reveal">Notre IA cherche la personne qui ressemble à ton vœu, et te la présente. Une seule. Pas un catalogue.</p>
-  <div class="clock reveal" aria-live="polite"><span data-clock>--:--:--</span><small>avant le prochain 18h</small></div>
+  <p class="eyebrow reveal" data-i18n="every">Every evening</p>
+  <h2 class="six-title reveal" data-i18n="six">6 pm.</h2>
+  <p class="lead reveal" data-i18n="sixLead">Our AI looks for the person who matches your wish, and introduces you. Just one. Not a catalog.</p>
+  <div class="clock reveal" aria-live="polite"><span data-clock>--:--:--</span><small data-i18n="until">until the next 6 pm (Paris)</small></div>
 </section>
 
 <!-- Règles -->
 <section class="rules" id="rules">
-  <h2 class="reveal">Les règles sont simples.</h2>
+  <h2 class="reveal" data-i18n="rules">Simple rules.</h2>
   <div class="cards">
-    <div class="card" data-card><b>24h</b><p>pour envoyer le premier message.</p></div>
-    <div class="card" data-card><b>7 jours</b><p>pour vous voir en vrai. Sinon, le match disparaît.</p></div>
-    <div class="card" data-card><b>1 QR code</b><p>scanné au rendez-vous. La rencontre est validée.</p></div>
-  </div>
-  <div class="trust">
-    <div class="reveal"><h3>Que des majeurs</h3><p>18 ans et plus. Badge Vérifié avec un selfie pris en direct.</p></div>
-    <div class="reveal"><h3>Tolérance zéro</h3><p>Signalement en un geste. Chaque compte signalé est examiné.</p></div>
-    <div class="reveal"><h3>Ceux qui viennent</h3><p>Les personnes fiables passent en priorité.</p></div>
+    <div class="card" data-card><b data-i18n="r1b">1 person</b><p data-i18n="r1p">every evening at 6 pm.</p></div>
+    <div class="card" data-card><b>24h</b><p data-i18n="r2p">to send the first message.</p></div>
+    <div class="card" data-card><b data-i18n="r3b">7 days</b><p data-i18n="r3p">to meet in real life. Otherwise, the match disappears.</p></div>
   </div>
 </section>
 
 <!-- Appel final -->
 <section class="final" id="final">
   <div class="glow" aria-hidden="true"></div>
-  <h2 class="reveal">Ce soir, 18h.</h2>
-  <p class="lead reveal">Fais ton vœu avant 17h30 pour être présenté ce soir.</p>
+  <h2 class="reveal" data-i18n="tonight">Tonight, 6 pm.</h2>
+  <p class="lead reveal" data-i18n="tonightLead">Make your wish before 5:30 pm to be introduced tonight.</p>
   <div class="ctas reveal">
-    <a class="btn" href="/app/">Créer mon compte</a>
+    <a class="btn" href="/app/" data-i18n="create">Create my account</a>
     <span class="store" aria-disabled="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span><small>Bientôt sur</small>App Store</span>
+      <span><small data-i18n="soon">Coming soon on</small>App Store</span>
     </span>
   </div>
   <form class="waitlist reveal" data-waitlist>
-    <input type="email" name="email" placeholder="Ton email" autocomplete="email" required aria-label="Ton email">
-    <button type="submit">Me prévenir</button>
-    <p class="note" data-note>Pour être prévenu de la sortie sur l’App Store.</p>
+    <input type="email" name="email" data-i18n-ph="email" placeholder="Your email" autocomplete="email" required aria-label="Email">
+    <button type="submit" data-i18n="notify">Notify me</button>
+    <p class="note" data-note data-i18n="notifyNote">To hear when the app lands on the App Store.</p>
   </form>
 </section>
 
@@ -132,12 +170,14 @@
 
 <footer class="foot">
   <span>© 2026 WISH ME</span>
-  <a href="/conditions/">Conditions d’utilisation</a>
-  <a href="/confidentialite/">Confidentialité</a>
+  <a href="/conditions/" data-i18n="terms">Terms</a>
+  <a href="/confidentialite/" data-i18n="privacy">Privacy</a>
   <a href="/support/">Contact</a>
   <a href="https://www.instagram.com/dontswipewishme/" rel="noopener">Instagram</a>
+  <a href="https://x.com/dontswipewishme" rel="noopener">X</a>
 </footer>
 
+<script src="/i18n.js"></script>
 <script src="/vendor/lenis.min.js" defer></script>
 <script src="/vendor/gsap.min.js" defer></script>
 <script src="/vendor/ScrollTrigger.min.js" defer></script>

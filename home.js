@@ -24,9 +24,11 @@
 
   setupClock();
   setupWaitlist();
+  setupWish();
 
   if (reduce || !window.gsap || !window.ScrollTrigger) {
     root.classList.add('no-motion');
+    showCompat(1);
     return;
   }
 
@@ -52,8 +54,7 @@
   gsap.set(heroDevice, { rotationX: 32, rotationY: 0, transformOrigin: '50% 0%' });
   var intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
   intro
-    .from('.eyebrow[data-intro]', { y: 20, opacity: 0, duration: 1 })
-    .from('.title .line > span', { yPercent: 110, duration: 1.3, stagger: 0.12 }, '-=.8')
+    .from('.title .line > span', { yPercent: 110, duration: 1.3, stagger: 0.12 })
     .from('.lead[data-intro]', { y: 24, opacity: 0, duration: 1.1 }, '-=.9')
     .from('.ctas[data-intro]', { y: 24, opacity: 0, duration: 1.1 }, '-=.95')
     .from('.stage', { y: 160, opacity: 0, duration: 1.8 }, '-=1');
@@ -70,6 +71,18 @@
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse') return;
     tiltY(((e.clientX / window.innerWidth) - 0.5) * 22);
+  });
+
+  // Note de compatibilité : l'anneau se remplit, le chiffre monte, les critères suivent.
+  gsap.fromTo('.compat-card', { rotationX: 35, y: 80, opacity: 0, transformOrigin: '50% 100%' }, {
+    rotationX: 0, y: 0, opacity: 1, duration: 1.4, ease: 'expo.out',
+    scrollTrigger: { trigger: '.compat-card', start: 'top 85%' },
+  });
+  var compatState = { p: 0 };
+  gsap.to(compatState, {
+    p: 1, duration: 2.2, ease: 'power3.out',
+    onUpdate: function () { showCompat(compatState.p); },
+    scrollTrigger: { trigger: '.compat-card', start: 'top 70%' },
   });
 
   // 2. Manifeste : chaque mot s'allume au fil du défilement.
@@ -159,6 +172,40 @@
   // Barre du haut et sources d'images chargées tard : on recalcule les positions.
   window.addEventListener('load', function () { ST.refresh(); });
 
+  function showCompat(p) {
+    var total = 88;
+    var count = document.querySelector('[data-count]');
+    var ring = document.querySelector('[data-ring]');
+    if (count) count.textContent = Math.round(total * p);
+    if (ring) ring.style.strokeDashoffset = String(553 - 553 * (total / 100) * p);
+    document.querySelectorAll('.crit li').forEach(function (li) {
+      var to = Number(li.querySelector('em').getAttribute('data-to'));
+      li.querySelector('em').textContent = Math.round(to * p) + '%';
+      li.querySelector('s').style.width = (to * p) + '%';
+    });
+  }
+
+  // « À ton tour » : le vœu est gardé dans le navigateur, la version web le reprend à l'inscription.
+  function setupWish() {
+    var form = document.querySelector('[data-wishform]');
+    var done = document.querySelector('[data-wishdone]');
+    if (!form || !done) return;
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var text = form.wish.value.trim();
+      if (text.length < 3) { form.wish.focus(); return; }
+      try { localStorage.setItem('wishme:site-wish', text.slice(0, 600)); } catch (e) { /* navigation privée */ }
+      done.querySelector('[data-wishquote]').textContent = text;
+      form.hidden = true;
+      form.style.display = 'none';
+      done.hidden = false;
+      if (window.gsap) {
+        window.gsap.fromTo(done.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1, ease: 'expo.out' });
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      }
+    });
+  }
+
   function splitWords(el) {
     var out = [];
     el.childNodes.forEach(function (node) {
@@ -201,16 +248,17 @@
         fetch(SUPABASE_URL + '/rest/v1/rpc/join_site_waitlist', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', apikey: PUBLISHABLE_KEY },
-          body: JSON.stringify({ p_email: email, p_source: 'site', p_locale: (navigator.language || '').slice(0, 10) }),
+          body: JSON.stringify({ p_email: email, p_source: 'site', p_locale: window.WM_LANG || (navigator.language || '').slice(0, 10) }),
         })
           .then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
           .then(function (rank) {
             form.classList.add('done');
-            note.textContent = 'C’est noté. Tu es ' + Number(rank).toLocaleString('fr-FR') + (rank === 1 ? 'er' : 'e') + ' sur la liste.';
+            var r = window.WM_LANG === 'fr' ? Number(rank).toLocaleString('fr-FR') + (rank === 1 ? 'er' : 'e') : '#' + Number(rank).toLocaleString('en-US');
+            note.textContent = window.WM_T('wlDone').replace('{rank}', r);
           })
           .catch(function () {
             button.disabled = false;
-            note.textContent = 'Cet email ne semble pas valide. Réessaie.';
+            note.textContent = window.WM_T('wlError');
           });
       });
     });
