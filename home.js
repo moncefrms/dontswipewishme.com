@@ -1,92 +1,218 @@
-// Animations au défilement, décompte jusqu'à 18h (heure de Paris) et inscription à la liste d'attente.
+// Défilement fluide (Lenis), animations 3D liées au défilement (GSAP ScrollTrigger),
+// décompte jusqu'à 18h (heure de Paris) et liste d'attente.
 (function () {
   var SUPABASE_URL = 'https://exobdmuoykyoaiovtxqb.supabase.co';
   var PUBLISHABLE_KEY = 'sb_publishable_mWLXZ9N0UQyU9xTqxL_T-g_z4V52EHn';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
 
-  // Apparition des blocs quand ils entrent à l'écran.
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  // Chapitres : celui au centre de l'écran s'allume et l'écran du téléphone suit.
-  var chapters = document.querySelectorAll('.chapter');
-  var shots = document.querySelectorAll('.shot');
-  function setStep(chapter) {
-    chapters.forEach(function (c) { c.classList.toggle('is-on', c === chapter); });
-    var step = chapter.getAttribute('data-step');
-    shots.forEach(function (s) { s.classList.toggle('is-on', s.getAttribute('data-shot') === step); });
-  }
-  if ('IntersectionObserver' in window) {
-    var co = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) setStep(e.target); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    chapters.forEach(function (c) { co.observe(c); });
-  }
-
-  // Barre du haut et léger redressement du téléphone de l'accroche.
-  var bar = document.querySelector('.bar');
-  var heroPhone = document.querySelector('.hero-phone');
-  var ticking = false;
-  function onScroll() {
-    var y = window.scrollY;
-    bar.classList.toggle('scrolled', y > 8);
-    if (heroPhone && y < window.innerHeight * 1.5) {
-      var t = Math.min(y / 500, 1);
-      heroPhone.style.transform = 'perspective(1200px) rotateX(' + (8 - 8 * t).toFixed(2) + 'deg) translateY(' + (-30 * t).toFixed(1) + 'px)';
+  // Tranche des iPhone : couches empilées derrière l'écran, plus un dos.
+  document.querySelectorAll('.device').forEach(function (d) {
+    var screen = d.querySelector('.screen');
+    for (var i = 1; i <= 12; i++) {
+      var e = document.createElement('div');
+      e.className = 'edge';
+      e.style.transform = 'translateZ(' + (-i * 0.9) + 'px)';
+      if (i === 12) { e.style.background = 'linear-gradient(160deg,#2a2a2e,#111113)'; }
+      d.insertBefore(e, screen);
     }
-    ticking = false;
-  }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  onScroll();
+    var back = document.createElement('div');
+    back.className = 'back';
+    back.textContent = 'WISH ME';
+    d.insertBefore(back, screen);
+  });
 
-  // Décompte jusqu'au prochain 18h à Paris.
-  var clock = document.querySelector('[data-clock]');
-  function parisNow() {
-    var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
-    var get = function (t) { return Number(parts.find(function (p) { return p.type === t; }).value); };
-    return get('hour') % 24 * 3600 + get('minute') * 60 + get('second');
-  }
-  function tick() {
-    var left = 18 * 3600 - parisNow();
-    if (left <= 0) left += 24 * 3600;
-    var pad = function (n) { return String(n).padStart(2, '0'); };
-    clock.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left / 60) % 60) + ':' + pad(left % 60);
-  }
-  if (clock) { tick(); setInterval(tick, 1000); }
+  setupClock();
+  setupWaitlist();
 
-  // Liste d'attente.
-  document.querySelectorAll('[data-waitlist]').forEach(function (form) {
-    var note = form.querySelector('[data-note]');
-    var button = form.querySelector('button');
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var email = form.email.value.trim();
-      if (!email) return;
-      button.disabled = true;
-      fetch(SUPABASE_URL + '/rest/v1/rpc/join_site_waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: PUBLISHABLE_KEY },
-        body: JSON.stringify({ p_email: email, p_source: 'site', p_locale: (navigator.language || '').slice(0, 10) }),
-      })
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
-        .then(function (rank) {
-          form.classList.add('done');
-          note.textContent = 'C’est noté. Tu es ' + Number(rank).toLocaleString('fr-FR') + (rank === 1 ? 'er' : 'e') + ' sur la liste.';
-        })
-        .catch(function () {
-          button.disabled = false;
-          note.textContent = 'Cet email ne semble pas valide. Réessaie.';
-        });
+  if (reduce || !window.gsap || !window.ScrollTrigger) {
+    root.classList.add('no-motion');
+    return;
+  }
+
+  var gsap = window.gsap;
+  var ST = window.ScrollTrigger;
+  gsap.registerPlugin(ST);
+
+  // Défilement fluide, synchronisé avec les animations.
+  if (window.Lenis) {
+    var lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9 });
+    lenis.on('scroll', ST.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); lenis.scrollTo(a.getAttribute('href')); });
+    });
+  }
+
+  var ease = 'power3.out';
+
+  // 1. Entrée de l'accroche.
+  var heroDevice = document.querySelector('.hero-device');
+  gsap.set(heroDevice, { rotationX: 32, rotationY: 0, transformOrigin: '50% 0%' });
+  var intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  intro
+    .from('.eyebrow[data-intro]', { y: 20, opacity: 0, duration: 1 })
+    .from('.title .line > span', { yPercent: 110, duration: 1.3, stagger: 0.12 }, '-=.8')
+    .from('.lead[data-intro]', { y: 24, opacity: 0, duration: 1.1 }, '-=.9')
+    .from('.ctas[data-intro]', { y: 24, opacity: 0, duration: 1.1 }, '-=.95')
+    .from('.stage', { y: 160, opacity: 0, duration: 1.8 }, '-=1');
+
+  // L'iPhone se redresse et grandit pendant qu'on descend.
+  gsap.to(heroDevice, {
+    rotationX: 0, scale: 1.14, ease: 'none',
+    scrollTrigger: { trigger: '.stage', start: 'top 85%', end: 'bottom 40%', scrub: 1 },
+  });
+  gsap.to('#hero .glow', { yPercent: 40, opacity: 0.3, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // Il suit légèrement la souris (ordinateur) ou l'inclinaison (téléphone).
+  var tiltY = gsap.quickTo(heroDevice, 'rotationY', { duration: 0.8, ease: 'power3' });
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    tiltY(((e.clientX / window.innerWidth) - 0.5) * 22);
+  });
+
+  // 2. Manifeste : chaque mot s'allume au fil du défilement.
+  var words = document.querySelector('.words');
+  splitWords(words);
+  gsap.to('.words .word', {
+    opacity: 1, stagger: 0.12, ease: 'none',
+    scrollTrigger: { trigger: '#manifesto', start: 'top top', end: '+=140%', scrub: 0.6, pin: true },
+  });
+
+  // 3. Éventail : les trois écrans partent du centre et s'ouvrent en 3D.
+  var spread = Math.min(window.innerWidth * 0.3, 300);
+  var fan = gsap.timeline({
+    scrollTrigger: { trigger: '#fan', start: 'top top', end: '+=130%', scrub: 1, pin: true },
+  });
+  gsap.set('.fan-device', { rotationX: 14, y: 60 });
+  fan
+    .from('#fan h2', { y: 60, opacity: 0, duration: 0.4, ease: ease }, 0)
+    .to('.fan-device', { rotationX: 0, y: 0, duration: 0.5, ease: 'power2.out' }, 0)
+    .to('[data-fan="left"]', { x: -spread, z: -140, rotationY: 32, rotation: -3, duration: 1, ease: 'power2.inOut' }, 0.2)
+    .to('[data-fan="right"]', { x: spread, z: -140, rotationY: -32, rotation: 3, duration: 1, ease: 'power2.inOut' }, 0.2)
+    .to('[data-fan="center"]', { z: 80, scale: 1.04, duration: 1, ease: 'power2.inOut' }, 0.2)
+    .from('.fan-labels span', { y: 20, opacity: 0, stagger: 0.08, duration: 0.4 }, 0.9);
+
+  // 4. Récit : l'iPhone fait un tour entre chaque étape et change d'écran quand il est de profil.
+  var storyDevice = document.querySelector('.story-device');
+  var shots = document.querySelectorAll('.shot');
+  var texts = document.querySelectorAll('.story-text');
+  var dots = document.querySelectorAll('.steps-dots i');
+  var story = gsap.timeline({
+    defaults: { ease: 'power2.inOut' },
+    scrollTrigger: {
+      trigger: '#story', start: 'top top', end: '+=260%', scrub: 1, pin: true,
+      onUpdate: function (self) {
+        var step = Math.min(2, Math.floor(self.progress * 2.999 + 0.25));
+        dots.forEach(function (d, i) { d.classList.toggle('on', i === step); });
+      },
+    },
+  });
+  gsap.set(storyDevice, { rotationY: -18, rotationX: 6 });
+  story
+    .to(storyDevice, { rotationY: 18, duration: 1 }, 0)
+    // étape 1 → 2
+    .to(texts[0], { y: -40, opacity: 0, duration: 0.4 }, 1)
+    .to(storyDevice, { rotationY: 378, duration: 1 }, 1) // un tour complet, l'écran change quand on voit le dos
+    .set(shots[0], { opacity: 0 }, 1.5).set(shots[1], { opacity: 1 }, 1.5)
+    .fromTo(texts[1], { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 1.6)
+    .to(storyDevice, { rotationY: 342, duration: 0.8 }, 2)
+    // étape 2 → 3
+    .to(texts[1], { y: -40, opacity: 0, duration: 0.4 }, 3)
+    .to(storyDevice, { rotationY: 702, duration: 1 }, 3)
+    .set(shots[1], { opacity: 0 }, 3.5).set(shots[2], { opacity: 1 }, 3.5)
+    .fromTo(texts[2], { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 3.6)
+    .to(storyDevice, { rotationY: 720, rotationX: 0, duration: 0.8 }, 4);
+
+  // 5. 18h : le chiffre grandit en arrivant.
+  gsap.fromTo('.six-title', { scale: 0.6 }, {
+    scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '#six', start: 'top 90%', end: 'center center', scrub: 1 },
+  });
+
+  // Apparitions simples.
+  gsap.utils.toArray('.reveal').forEach(function (el) {
+    gsap.fromTo(el, { y: 50, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 1.2, ease: 'expo.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' },
     });
   });
+
+  // 6. Cartes : elles basculent en place, puis s'inclinent sous la souris.
+  gsap.fromTo('[data-card]', { rotationX: -60, y: 120, opacity: 0, transformOrigin: '50% 100%' }, {
+    rotationX: 0, y: 0, opacity: 1, duration: 1.4, stagger: 0.12, ease: 'expo.out',
+    scrollTrigger: { trigger: '.cards', start: 'top 85%' },
+  });
+  document.querySelectorAll('[data-card]').forEach(function (card) {
+    var rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3' });
+    var ry = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3' });
+    card.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = card.getBoundingClientRect();
+      ry(((e.clientX - r.left) / r.width - 0.5) * 16);
+      rx(-((e.clientY - r.top) / r.height - 0.5) * 16);
+    });
+    card.addEventListener('pointerleave', function () { rx(0); ry(0); });
+  });
+
+  // Barre du haut et sources d'images chargées tard : on recalcule les positions.
+  window.addEventListener('load', function () { ST.refresh(); });
+
+  function splitWords(el) {
+    var out = [];
+    el.childNodes.forEach(function (node) {
+      var text = node.textContent;
+      var wrapOpen = node.nodeType === 1 ? '<' + node.nodeName.toLowerCase() + '>' : '';
+      var wrapClose = node.nodeType === 1 ? '</' + node.nodeName.toLowerCase() + '>' : '';
+      var parts = text.split(/(\s+)/).map(function (w) {
+        return /^\s+$/.test(w) || !w ? w : '<span class="word">' + w + '</span>';
+      });
+      out.push(wrapOpen + parts.join('') + wrapClose);
+    });
+    el.innerHTML = out.join('');
+  }
+
+  function setupClock() {
+    var clock = document.querySelector('[data-clock]');
+    if (!clock) return;
+    var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    function tick() {
+      var p = fmt.formatToParts(new Date());
+      var get = function (t) { return Number(p.find(function (x) { return x.type === t; }).value); };
+      var left = 18 * 3600 - (get('hour') % 24 * 3600 + get('minute') * 60 + get('second'));
+      if (left <= 0) left += 24 * 3600;
+      clock.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left / 60) % 60) + ':' + pad(left % 60);
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function setupWaitlist() {
+    document.querySelectorAll('[data-waitlist]').forEach(function (form) {
+      var note = form.querySelector('[data-note]');
+      var button = form.querySelector('button');
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var email = form.email.value.trim();
+        if (!email) return;
+        button.disabled = true;
+        fetch(SUPABASE_URL + '/rest/v1/rpc/join_site_waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: PUBLISHABLE_KEY },
+          body: JSON.stringify({ p_email: email, p_source: 'site', p_locale: (navigator.language || '').slice(0, 10) }),
+        })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
+          .then(function (rank) {
+            form.classList.add('done');
+            note.textContent = 'C’est noté. Tu es ' + Number(rank).toLocaleString('fr-FR') + (rank === 1 ? 'er' : 'e') + ' sur la liste.';
+          })
+          .catch(function () {
+            button.disabled = false;
+            note.textContent = 'Cet email ne semble pas valide. Réessaie.';
+          });
+      });
+    });
+  }
 })();
