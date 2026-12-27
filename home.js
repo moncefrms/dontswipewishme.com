@@ -24,6 +24,7 @@
 
   setupClock();
   setupWaitlist();
+  trackVisit();
   setupWish();
 
   if (reduce || !window.gsap || !window.ScrollTrigger) {
@@ -171,6 +172,40 @@
 
   // Barre du haut et sources d'images chargées tard : on recalcule les positions.
   window.addEventListener('load', function () { ST.refresh(); });
+
+  // Mesure d'audience sans cookie : un identifiant aléatoire le temps de l'onglet,
+  // la page, le site d'où l'on vient, la langue, mobile ou non. Rien de personnel.
+  function trackVisit() {
+    if (location.hostname !== 'dontswipewishme.com') return;
+    var visit;
+    try {
+      visit = sessionStorage.getItem('wm-visit');
+      if (!visit) {
+        visit = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+        sessionStorage.setItem('wm-visit', visit);
+      }
+    } catch (e) { visit = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); }
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { /* rien */ }
+    if (ref === location.hostname) ref = '';
+    var params = new URLSearchParams(location.search);
+    function send(path) {
+      var body = JSON.stringify({
+        p_visit: visit, p_path: path, p_referrer: ref,
+        p_source: params.get('utm_source') || params.get('ref') || '',
+        p_lang: window.WM_LANG || '', p_mobile: /Mobi|Android|iPhone/i.test(navigator.userAgent),
+      });
+      fetch(SUPABASE_URL + '/rest/v1/rpc/track_site_visit', {
+        method: 'POST', keepalive: true, body: body,
+        headers: { 'Content-Type': 'application/json', apikey: PUBLISHABLE_KEY },
+      }).catch(function () {});
+    }
+    send(location.pathname);
+    // Clics vers l'inscription, comptés comme une page « /clic/… ».
+    document.querySelectorAll('a[href="/app/"]').forEach(function (a) {
+      a.addEventListener('click', function () { send('/clic/' + (a.getAttribute('data-i18n') || 'app')); });
+    });
+  }
 
   function showCompat(p) {
     var total = 88;

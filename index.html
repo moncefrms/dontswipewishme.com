@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WISH ME · Stop swiping. Make a wish.</title>
-<meta name="description" content="Describe the person you want to meet. At 6 pm, our AI introduces you to someone. 7 days to meet in real life.">
+<meta name="description" content="The dating app for students. Make a wish, vote in anonymous polls, and at 6 pm meet one person from your campus.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://dontswipewishme.com/">
 <meta property="og:title" content="WISH ME · Stop swiping. Make a wish.">
-<meta property="og:description" content="Describe the person you want to meet. At 6 pm, someone. 7 days to meet in real life.">
+<meta property="og:description" content="For students. A wish, anonymous polls, and one person from your campus at 6 pm.">
 <meta property="og:url" content="https://dontswipewishme.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://dontswipewishme.com/img/home-en.jpg">
@@ -32,13 +32,13 @@
     <span class="line"><span data-intro data-i18n="title1">Stop swiping.</span></span>
     <span class="line"><span class="soft" data-intro data-i18n="title2">Make a wish.</span></span>
   </h1>
-  <p class="lead" data-intro data-i18n="lead">Describe the person you want to meet. At 6 pm, we introduce you to someone. You have 7 days to meet in real life.</p>
+  <p class="lead" data-intro data-i18n="lead">For students. Sign up with your school email, make a wish, and at 6 pm meet one person from your campus. 7 days to meet in real life.</p>
   <div class="ctas" data-intro>
     <a class="btn" href="/app/" data-i18n="create">Create my account</a>
-    <span class="store" aria-disabled="true">
+    <a class="store" href="https://testflight.apple.com/join/YSZ9bvXU" rel="noopener" data-track="testflight">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span><small data-i18n="soon">Coming soon on</small>App Store</span>
-    </span>
+      <span><small data-i18n="beta">Get the beta on</small>iPhone</span>
+    </a>
   </div>
   <div class="stage" data-intro>
     <div class="device hero-device"><div class="screen"><div class="sb"></div><img data-shot-src="home" src="/img/home-en.jpg" alt="" width="691" height="1498"></div></div>
@@ -51,7 +51,7 @@
   <form class="wishbox reveal" data-wishform>
     <textarea name="wish" rows="3" maxlength="600" data-i18n-ph="wishPh" placeholder="Someone funny who loves walking around Paris at night…" aria-label="Your wish"></textarea>
     <button type="submit" class="btn" data-i18n="wishBtn">Make my wish</button>
-    <p class="note" data-i18n="wishNote">Only you will read it.</p>
+    <p class="note" data-i18n="wishNote">It shows up in your school’s feed, without your name.</p>
   </form>
   <div class="wishdone" data-wishdone hidden>
     <p class="quote" data-wishquote></p>
@@ -59,10 +59,10 @@
     <p class="lead" data-i18n="doneText">Finish signing up to see who matches it tonight at 6 pm.</p>
     <div class="ctas">
       <a class="btn" href="/app/" data-i18n="finish">Finish signing up</a>
-      <span class="store" aria-disabled="true">
+      <a class="store" href="https://testflight.apple.com/join/YSZ9bvXU" rel="noopener" data-track="testflight">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span><small data-i18n="soon">Coming soon on</small>App Store</span>
-      </span>
+        <span><small data-i18n="beta">Get the beta on</small>iPhone</span>
+      </a>
     </div>
   </div>
 </section>
@@ -96,13 +96,13 @@
 
 <!-- Éventail -->
 <section class="fan" id="fan">
-  <h2 data-i18n-html="fanTitle">One app. Three ways<br>to meet.</h2>
+  <h2 data-i18n-html="fanTitle">Your campus,<br>in three tabs.</h2>
   <div class="fan-stage">
-    <div class="device fan-device" data-fan="left"><div class="screen"><div class="sb"></div><img data-shot-src="live" src="/img/live-en.jpg" alt="" loading="lazy"></div></div>
-    <div class="device fan-device" data-fan="right"><div class="screen"><div class="sb"></div><img data-shot-src="groups" src="/img/groups-en.jpg" alt="" loading="lazy"></div></div>
+    <div class="device fan-device" data-fan="left"><div class="screen"><div class="sb"></div><img data-shot-src="feed" src="/img/feed-en.jpg" alt="" loading="lazy"></div></div>
+    <div class="device fan-device" data-fan="right"><div class="screen"><div class="sb"></div><img data-shot-src="profile" src="/img/profile-en.jpg" alt="" loading="lazy"></div></div>
     <div class="device fan-device" data-fan="center"><div class="screen"><div class="sb"></div><img data-shot-src="home" src="/img/home-en.jpg" alt="" loading="lazy"></div></div>
   </div>
-  <div class="fan-labels"><span>Live</span><span data-i18n="tabWish">Wish</span><span data-i18n="tabGroups">Groups</span></div>
+  <div class="fan-labels"><span>Feed</span><span data-i18n="tabWish">My wish</span><span data-i18n="tabProfile">Profile</span></div>
 </section>
 
 <!-- Récit -->
@@ -115,16 +115,16 @@
           <div class="sb"></div>
           <div class="shots">
             <img class="shot" data-shot="0" data-shot-src="home" src="/img/home-en.jpg" alt="" loading="lazy">
-            <img class="shot" data-shot="1" data-shot-src="live" src="/img/live-en.jpg" alt="" loading="lazy">
-            <img class="shot" data-shot="2" data-shot-src="groups" src="/img/groups-en.jpg" alt="" loading="lazy">
+            <img class="shot" data-shot="1" data-shot-src="feed" src="/img/feed-en.jpg" alt="" loading="lazy">
+            <img class="shot" data-shot="2" data-shot-src="profile" src="/img/profile-en.jpg" alt="" loading="lazy">
           </div>
         </div>
       </div>
     </div>
     <div class="story-texts">
-      <article class="story-text" data-text="0"><span class="num">01</span><h2 data-i18n="s1t">A wish.</h2><p data-i18n="s1p">Write who you want to meet, in your own words. No one else will read it.</p></article>
-      <article class="story-text" data-text="1"><span class="num">02</span><h2 data-i18n="s2t">Meanwhile, Live.</h2><p data-i18n="s2p">One tap and you’re talking with someone compatible who’s online right now. Your score shows up first.</p></article>
-      <article class="story-text" data-text="2"><span class="num">03</span><h2 data-i18n="s3t">Or as a group.</h2><p data-i18n="s3p">Three or more people looking for the same thing as you, each with their score. Chat, then meet up.</p></article>
+      <article class="story-text" data-text="0"><span class="num">01</span><h2 data-i18n="s1t">A wish.</h2><p data-i18n="s1p">Write who you want to meet. It shows up in your school’s feed, without your name. Someone says “that’s me” and it’s mutual? It counts at 6 pm.</p></article>
+      <article class="story-text" data-text="1"><span class="num">02</span><h2 data-i18n="s2t">Polls.</h2><p data-i18n="s2p">Twelve positive questions about people at your school, four names each time. Then a one-hour break, or invite a friend to keep going.</p></article>
+      <article class="story-text" data-text="2"><span class="num">03</span><h2 data-i18n="s3t">Your votes.</h2><p data-i18n="s3p">Every vote for you lands in your profile, with the voter’s gender and year, never their name. A mutual crush counts for tonight’s match.</p></article>
     </div>
   </div>
 </section>
@@ -154,10 +154,10 @@
   <p class="lead reveal" data-i18n="tonightLead">Make your wish before 5:30 pm to be introduced tonight.</p>
   <div class="ctas reveal">
     <a class="btn" href="/app/" data-i18n="create">Create my account</a>
-    <span class="store" aria-disabled="true">
+    <a class="store" href="https://testflight.apple.com/join/YSZ9bvXU" rel="noopener" data-track="testflight">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span><small data-i18n="soon">Coming soon on</small>App Store</span>
-    </span>
+      <span><small data-i18n="beta">Get the beta on</small>iPhone</span>
+    </a>
   </div>
   <form class="waitlist reveal" data-waitlist>
     <input type="email" name="email" data-i18n-ph="email" placeholder="Your email" autocomplete="email" required aria-label="Email">
