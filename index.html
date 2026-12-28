@@ -18,60 +18,99 @@
 </head>
 <body>
 
-<header class="bar">
-  <a class="mark" href="/">WISH ME</a>
-  <a class="bar-cta" href="/app/" data-i18n="try">Try it</a>
-</header>
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-mark" href="/">WISH ME</a>
+    <div class="nav-links">
+      <a href="#how" data-i18n="navHow">How it works</a>
+      <a href="#friends" data-i18n="navFriends">Friends</a>
+      <a href="#plus">WISH ME+</a>
+    </div>
+    <a class="nav-cta" href="/app/" data-i18n="try">Try it</a>
+  </div>
+</nav>
 
 <main>
 
 <!-- Accroche -->
-<section class="hero" id="hero">
-  <div class="glow" aria-hidden="true"></div>
-  <h1 class="title">
-    <span class="line"><span data-intro data-i18n="title1">Stop swiping.</span></span>
-    <span class="line"><span class="soft" data-intro data-i18n="title2">Make a wish.</span></span>
-  </h1>
-  <p class="lead" data-intro data-i18n="lead">For students, from every school. Make a wish, grant the wishes around you on the map, and at 6 pm meet one person. 7 days to meet in real life.</p>
-  <div class="ctas" data-intro>
+<section class="hero">
+  <p class="eyebrow load" data-i18n="heroEyebrow">For students, from every school</p>
+  <h1 class="hero-title load"><span data-i18n="title1">Stop swiping.</span><br><span class="dim" data-i18n="title2">Make a wish.</span></h1>
+  <p class="hero-lead load" data-i18n="lead">Make a wish, grant the ones around you on the map, and at 6 pm meet one person. 7 days to meet in real life.</p>
+  <div class="ctas load">
     <a class="btn" href="/app/" data-i18n="create">Create my account</a>
-    <a class="store" href="https://testflight.apple.com/join/YSZ9bvXU" rel="noopener" data-track="testflight">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span><small data-i18n="beta">Get the beta on</small>iPhone</span>
-    </a>
+    <a class="link" href="https://testflight.apple.com/join/YSZ9bvXU" rel="noopener" data-track="testflight"><span data-i18n="beta">Get the beta on iPhone</span> <span aria-hidden="true">›</span></a>
   </div>
-  <div class="stage" data-intro>
-    <div class="device hero-device"><div class="screen"><div class="sb"></div><img data-shot-src="map" src="/img/map-en.jpg" alt="" width="691" height="1498"></div></div>
+  <div class="hero-stage load" data-hero>
+    <div class="phone hero-side hero-left" data-hero-left><div class="screen"><div class="status"></div><img data-shot-src="home" src="/img/home-en.jpg" alt="" width="786" height="1596"></div></div>
+    <div class="phone hero-side hero-right" data-hero-right><div class="screen"><div class="status"></div><img data-shot-src="wish" src="/img/wish-en.jpg" alt="" width="786" height="1596"></div></div>
+    <div class="phone hero-main" data-hero-main><div class="screen"><div class="status"></div><img data-shot-src="map" src="/img/map-en.jpg" alt="" width="786" height="1596"></div></div>
   </div>
 </section>
 
-<!-- À ton tour : le visiteur écrit son vœu -->
-<section class="mywish" id="mywish">
-  <h2 class="reveal" data-i18n="wishTitle">Your turn.<br>Make a wish.</h2>
-  <form class="wishbox reveal" data-wishform>
-    <textarea name="wish" rows="3" maxlength="600" data-i18n-ph="wishPh" placeholder="Someone funny who loves walking around Paris at night…" aria-label="Your wish"></textarea>
-    <button type="submit" class="btn" data-i18n="wishBtn">Make my wish</button>
-    <p class="note" data-i18n="wishNote">It shows up on the map, in your bubble.</p>
-  </form>
-  <div class="wishdone" data-wishdone hidden>
-    <p class="quote" data-wishquote></p>
-    <h3 data-i18n="doneTitle">Your wish is ready.</h3>
-    <p class="lead" data-i18n="doneText">Finish signing up to see who matches it tonight at 6 pm.</p>
-    <div class="ctas">
-      <a class="btn" href="/app/" data-i18n="finish">Finish signing up</a>
-      <a class="store" href="https://testflight.apple.com/join/YSZ9bvXU" rel="noopener" data-track="testflight">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span><small data-i18n="beta">Get the beta on</small>iPhone</span>
-      </a>
+<!-- Manifeste -->
+<section class="manifesto" data-manifesto>
+  <div class="manifesto-sticky">
+    <p class="words" data-words data-i18n-html="manifesto">Hours of swiping. Dozens of matches. Nobody in real life. <em>We removed everything but the meeting.</em></p>
+  </div>
+</section>
+
+<!-- Comment ça marche -->
+<section class="how" id="how">
+  <header class="section-head fade">
+    <p class="eyebrow" data-i18n="howEyebrow">How it works</p>
+    <h2 data-i18n-html="howTitle">One wish a day.<br>One person at&nbsp;6&nbsp;pm.</h2>
+  </header>
+  <div class="how-grid">
+    <div class="how-steps">
+      <article class="how-step" data-step="0">
+        <div class="phone step-phone"><div class="screen"><div class="status"></div><img data-shot-src="home" src="/img/home-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div>
+        <div class="how-text">
+          <span class="num">01</span>
+          <h3 data-i18n="s1t">Make a wish.</h3>
+          <p data-i18n="s1p">Write who you want to meet, before 5:30 pm. Your wish shows up on the map, in your bubble.</p>
+        </div>
+      </article>
+      <article class="how-step" data-step="1">
+        <div class="phone step-phone"><div class="screen"><div class="status"></div><img data-shot-src="map" src="/img/map-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div>
+        <div class="how-text">
+          <span class="num">02</span>
+          <h3 data-i18n="s2t">The map of wishes.</h3>
+          <p data-i18n="s2p">Every bubble is a student and their wish: blue for men, pink for women. Your location stays approximate.</p>
+        </div>
+      </article>
+      <article class="how-step" data-step="2">
+        <div class="phone step-phone"><div class="screen"><div class="status"></div><img data-shot-src="wish" src="/img/wish-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div>
+        <div class="how-text">
+          <span class="num">03</span>
+          <h3 data-i18n="s3t">Grant a wish.</h3>
+          <p data-i18n="s3p">Tap a bubble: their wish and your compatibility. Grant up to 5 wishes a day, or recommend them to a friend. If they grant yours too, it’s a match.</p>
+        </div>
+      </article>
+    </div>
+    <div class="how-sticky" aria-hidden="true">
+      <div class="phone how-phone">
+        <div class="screen">
+          <div class="status"></div>
+          <div class="shots">
+            <img class="shot on" data-shot="0" data-shot-src="home" src="/img/home-en.jpg" alt="" loading="lazy" width="786" height="1596">
+            <img class="shot" data-shot="1" data-shot-src="map" src="/img/map-en.jpg" alt="" loading="lazy" width="786" height="1596">
+            <img class="shot" data-shot="2" data-shot-src="wish" src="/img/wish-en.jpg" alt="" loading="lazy" width="786" height="1596">
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- La note de compatibilité -->
-<section class="compat" id="compat">
-  <h2 class="reveal" data-i18n="compatTitle">Your compatibility,<br>in one number.</h2>
-  <p class="lead reveal" data-i18n="compatLead">Every bubble on the map comes with a compatibility score, built from your answers and theirs. You know right away how well you match.</p>
-  <div class="compat-card">
+<!-- Compatibilité -->
+<section class="compat">
+  <header class="section-head fade">
+    <p class="eyebrow" data-i18n="compatEyebrow">Compatibility</p>
+    <h2 data-i18n-html="compatTitle">How well you match,<br>in one number.</h2>
+    <p class="section-lead" data-i18n="compatLead">Every bubble comes with a score, built from your answers and theirs. Your answers stay private.</p>
+  </header>
+  <div class="compat-card fade" data-compat>
     <div class="ring">
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <circle cx="100" cy="100" r="88" class="ring-bg"/>
@@ -80,143 +119,147 @@
       <div class="ring-label"><b><span data-count>0</span>%</b><small data-i18n="compatible">compatible</small></div>
     </div>
     <ul class="crit">
-      <li><span data-i18n="c1">Values</span><em data-to="92">0%</em><i><s data-bar="92"></s></i></li>
-      <li><span data-i18n="c2">Personality</span><em data-to="85">0%</em><i><s data-bar="85"></s></i></li>
-      <li><span data-i18n="c3">What you’re looking for</span><em data-to="90">0%</em><i><s data-bar="90"></s></i></li>
-      <li><span data-i18n="c4">Lifestyle</span><em data-to="81">0%</em><i><s data-bar="81"></s></i></li>
-      <li><span data-i18n="c5">Plans</span><em data-to="92">0%</em><i><s data-bar="92"></s></i></li>
+      <li><span data-i18n="c1">Values</span><em data-to="92">0%</em><i><s></s></i></li>
+      <li><span data-i18n="c2">Personality</span><em data-to="85">0%</em><i><s></s></i></li>
+      <li><span data-i18n="c3">What you’re both looking for</span><em data-to="90">0%</em><i><s></s></i></li>
+      <li><span data-i18n="c4">Lifestyle</span><em data-to="81">0%</em><i><s></s></i></li>
+      <li><span data-i18n="c5">Plans</span><em data-to="92">0%</em><i><s></s></i></li>
     </ul>
   </div>
-  <p class="note reveal" data-i18n="compatNote">The criterion-by-criterion detail comes with WISH ME+.</p>
-</section>
-
-<!-- Manifeste -->
-<section class="manifesto" id="manifesto">
-  <p class="words" data-i18n-html="manifesto">Hours of swiping. Dozens of matches. Nobody in real life. <em>We removed everything but the meeting.</em></p>
-</section>
-
-<!-- Éventail -->
-<section class="fan" id="fan">
-  <h2 data-i18n-html="fanTitle">The whole app,<br>in three tabs.</h2>
-  <div class="fan-stage">
-    <div class="device fan-device" data-fan="left"><div class="screen"><div class="sb"></div><img data-shot-src="map" src="/img/map-en.jpg" alt="" loading="lazy"></div></div>
-    <div class="device fan-device" data-fan="right"><div class="screen"><div class="sb"></div><img data-shot-src="profile" src="/img/profile-en.jpg" alt="" loading="lazy"></div></div>
-    <div class="device fan-device" data-fan="center"><div class="screen"><div class="sb"></div><img data-shot-src="home" src="/img/home-en.jpg" alt="" loading="lazy"></div></div>
-  </div>
-  <div class="fan-labels"><span data-i18n="tabMap">Map</span><span data-i18n="tabWish">My wish</span><span data-i18n="tabProfile">Profile</span></div>
-</section>
-
-<!-- Récit -->
-<section class="story" id="story">
-  <div class="story-inner">
-    <div class="steps-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <div class="story-device-wrap">
-      <div class="device story-device">
-        <div class="screen">
-          <div class="sb"></div>
-          <div class="shots">
-            <img class="shot" data-shot="0" data-shot-src="map" src="/img/map-en.jpg" alt="" loading="lazy">
-            <img class="shot" data-shot="1" data-shot-src="wish" src="/img/wish-en.jpg" alt="" loading="lazy">
-            <img class="shot" data-shot="2" data-shot-src="home" src="/img/home-en.jpg" alt="" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="story-texts">
-      <article class="story-text" data-text="0"><span class="num">01</span><h2 data-i18n="s1t">Your wish, on the map.</h2><p data-i18n="s1p">Write who you want to meet. It shows up on the map, in your bubble: blue for men, pink for women. Your location stays approximate.</p></article>
-      <article class="story-text" data-text="1"><span class="num">02</span><h2 data-i18n="s2t">Grant a wish.</h2><p data-i18n="s2p">Tap a bubble: their wish and your compatibility. Grant up to 5 wishes a day, or recommend them to a friend. If they grant yours too, it’s a match.</p></article>
-      <article class="story-text" data-text="2"><span class="num">03</span><h2 data-i18n="s3t">Your wish is on its way.</h2><p data-i18n="s3p">At 6 pm, we introduce you to the person who matches it. Until then, the Your type cards sharpen your compatibility. Your answers stay secret.</p></article>
-    </div>
-  </div>
+  <p class="footnote fade" data-i18n="compatNote">The criterion-by-criterion detail comes with WISH ME+.</p>
 </section>
 
 <!-- 18h -->
-<section class="six" id="six">
-  <p class="eyebrow reveal" data-i18n="every">Every evening</p>
-  <h2 class="six-title reveal" data-i18n="six">6 pm.</h2>
-  <p class="lead reveal" data-i18n="sixLead">Our AI looks for the person who matches your wish, and introduces you. Just one. Not a catalog.</p>
-  <div class="clock reveal" aria-live="polite"><span data-clock>--:--:--</span><small data-i18n="until">until the next 6 pm (Paris)</small></div>
-</section>
-
-<!-- Règles -->
-<section class="rules" id="rules">
-  <h2 class="reveal" data-i18n="rules">Simple rules.</h2>
-  <div class="cards">
-    <div class="card" data-card><b data-i18n="r0b">5 wishes</b><p data-i18n="r0p">to grant every day on the map.</p></div>
-    <div class="card" data-card><b data-i18n="r1b">1 person</b><p data-i18n="r1p">every evening at 6 pm.</p></div>
-    <div class="card" data-card><b data-i18n="r3b">7 days</b><p data-i18n="r3p">to meet in real life. Otherwise, the match disappears.</p></div>
-  </div>
+<section class="six" data-six>
+  <p class="eyebrow fade" data-i18n="every">Every evening</p>
+  <h2 class="six-title" data-six-title data-i18n="six">6 pm.</h2>
+  <p class="section-lead fade" data-i18n="sixLead">Our AI looks for the person who matches your wish, and introduces you. Just one. Not a catalog.</p>
+  <p class="clock fade" aria-live="polite"><span data-clock>--:--:--</span><small data-i18n="until">until the next 6 pm (Paris)</small></p>
 </section>
 
 <!-- Avec tes amis -->
 <section class="friends" id="friends">
-  <h2 class="reveal" data-i18n-html="frTitle">With your<br>friends.</h2>
-  <p class="lead reveal" data-i18n="frLead">Add them by their @. They recommend people to you, make a wish with you, and tell you who they see you with.</p>
-  <div class="trio">
-    <figure class="trio-item" data-trio>
-      <div class="device trio-device"><div class="screen"><div class="sb"></div><img data-shot-src="friends" src="/img/friends-en.jpg" alt="" loading="lazy" width="691" height="1498"></div></div>
-      <figcaption><b data-i18n="f1t">Your friends get involved.</b><p data-i18n="f1p">Add them by their @ and see your compatibility. When a friend recommends someone, it counts toward your 6 pm match.</p></figcaption>
-    </figure>
-    <figure class="trio-item" data-trio>
-      <div class="device trio-device"><div class="screen"><div class="sb"></div><img data-shot-src="group" src="/img/group-en.jpg" alt="" loading="lazy" width="691" height="1498"></div></div>
-      <figcaption><b data-i18n="f2t">A group wish.</b><p data-i18n="f2p">Make a wish with 1 to 3 friends. At 6 pm, you meet a group of the same size.</p></figcaption>
-    </figure>
-    <figure class="trio-item" data-trio>
-      <div class="device trio-device"><div class="screen"><div class="sb"></div><img data-shot-src="story" src="/img/story-en.jpg" alt="" loading="lazy" width="691" height="1498"></div></div>
-      <figcaption><b data-i18n="f3t">Who do you see me with?</b><p data-i18n="f3p">Share your link in your story. Friends answer anonymously, no app needed, and their answers count toward your match.</p></figcaption>
-    </figure>
+  <header class="section-head fade">
+    <p class="eyebrow" data-i18n="frEyebrow">Friends</p>
+    <h2 data-i18n-html="frTitle">Better<br>with your friends.</h2>
+    <p class="section-lead" data-i18n="frLead">Add them by their @. They recommend people to you, make a wish with you, and tell you who they see you with.</p>
+  </header>
+  <div class="gallery fade" data-gallery>
+    <div class="gallery-track" data-slides>
+      <article class="tile">
+        <div class="tile-text"><h3 data-i18n="f1t">Your friends get involved.</h3><p data-i18n="f1p">See your compatibility with each of them. When a friend recommends someone, it counts toward your 6 pm match.</p></div>
+        <div class="tile-visual"><div class="phone tile-phone"><div class="screen"><div class="status"></div><img data-shot-src="friends" src="/img/friends-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div></div>
+      </article>
+      <article class="tile">
+        <div class="tile-text"><h3 data-i18n="f2t">A group wish.</h3><p data-i18n="f2p">Make a wish with 1 to 3 friends. At 6 pm, you meet a group of the same size.</p></div>
+        <div class="tile-visual"><div class="phone tile-phone"><div class="screen"><div class="status"></div><img data-shot-src="group" src="/img/group-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div></div>
+      </article>
+      <article class="tile">
+        <div class="tile-text"><h3 data-i18n="f3t">Who do you see me with?</h3><p data-i18n="f3p">Share your link in your story. Friends answer anonymously, without the app, and their answers count toward your match.</p></div>
+        <div class="tile-visual"><div class="phone tile-phone"><div class="screen"><div class="status"></div><img data-shot-src="story" src="/img/story-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div></div>
+      </article>
+    </div>
+    <div class="gallery-nav">
+      <div class="dots" data-dots><button type="button" aria-label="1" class="on"></button><button type="button" aria-label="2"></button><button type="button" aria-label="3"></button></div>
+      <div class="arrows">
+        <button type="button" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" data-next aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Règles -->
+<section class="rules">
+  <header class="section-head fade">
+    <h2 data-i18n="rules">Simple rules.</h2>
+  </header>
+  <div class="bento">
+    <div class="cell fade"><b>5</b><span data-i18n="r0p">wishes to grant every day on the map.</span></div>
+    <div class="cell fade"><b>1</b><span data-i18n="r1p">person every evening at 6 pm.</span></div>
+    <div class="cell fade"><b>7</b><span data-i18n="r3p">days to meet in real life. Otherwise, the match disappears.</span></div>
+  </div>
+</section>
+
+<!-- À ton tour -->
+<section class="mywish" id="wish">
+  <header class="section-head fade">
+    <h2 data-i18n-html="wishTitle">Your turn.<br>Make a wish.</h2>
+  </header>
+  <form class="wishbox fade" data-wishform>
+    <textarea name="wish" rows="3" maxlength="600" data-i18n-ph="wishPh" placeholder="Someone funny who loves walking around Paris at night…" aria-label="Your wish"></textarea>
+    <button type="submit" class="btn" data-i18n="wishBtn">Make my wish</button>
+    <p class="footnote" data-i18n="wishNote">It shows up on the map, in your bubble.</p>
+  </form>
+  <div class="wishdone" data-wishdone hidden>
+    <p class="quote" data-wishquote></p>
+    <h3 data-i18n="doneTitle">Your wish is ready.</h3>
+    <p class="section-lead" data-i18n="doneText">Finish signing up to see who matches it tonight at 6 pm.</p>
+    <div class="ctas">
+      <a class="btn" href="/app/" data-i18n="finish">Finish signing up</a>
+      <a class="link" href="https://testflight.apple.com/join/YSZ9bvXU" rel="noopener" data-track="testflight"><span data-i18n="beta">Get the beta on iPhone</span> <span aria-hidden="true">›</span></a>
+    </div>
   </div>
 </section>
 
 <!-- WISH ME+ -->
-<section class="rules plus" id="plus">
-  <h2 class="reveal">WISH ME+</h2>
-  <p class="lead reveal" data-i18n="plusLead">Free for everyone during launch. Then €2.99 a week with 3 days free, or €29.99 a year.</p>
-  <div class="plus-stage reveal"><div class="device plus-device"><div class="screen"><div class="sb"></div><img data-shot-src="plus" src="/img/plus-en.jpg" alt="" loading="lazy" width="691" height="1498"></div></div></div>
-  <div class="cards">
-    <div class="card" data-card><b data-i18n="p1b">Who</b><p data-i18n="p1p">wants to grant your wish. Accept, and it’s a match.</p></div>
-    <div class="card" data-card><b data-i18n="p2b">Views</b><p data-i18n="p2p">who saw your bubble today.</p></div>
-    <div class="card" data-card><b data-i18n="p3b">Almost</b><p data-i18n="p3p">who almost was your perfect match, and grant their wish.</p></div>
-    <div class="card" data-card><b>3</b><p data-i18n="p4p">wishes, editable anytime.</p></div>
-    <div class="card" data-card><b data-i18n="p5b">Featured</b><p data-i18n="p5p">your bubble on the map, and your requests first.</p></div>
-    <div class="card" data-card><b data-i18n="p6b">Top</b><p data-i18n="p6p">the most wanted profiles, and a second chance every week.</p></div>
+<section class="plus" id="plus">
+  <div class="plus-grid">
+    <div class="plus-visual fade">
+      <div class="phone plus-phone"><div class="screen"><div class="status"></div><img data-shot-src="plus" src="/img/plus-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div>
+    </div>
+    <div class="plus-text">
+      <p class="eyebrow fade">WISH ME+</p>
+      <h2 class="fade" data-i18n-html="plusTitle">See who wants<br>to meet you.</h2>
+      <ul class="plus-list fade">
+        <li data-i18n="p1">Who wants to grant your wish. Accept, and it’s a match.</li>
+        <li data-i18n="p2">Who saw your bubble.</li>
+        <li data-i18n="p3">Who almost was your perfect match.</li>
+        <li data-i18n="p4">Every compatibility, criterion by criterion.</li>
+        <li data-i18n="p5">Up to 3 wishes, editable anytime.</li>
+        <li data-i18n="p6">Your bubble featured, your requests first.</li>
+        <li data-i18n="p7">The most wanted profiles.</li>
+        <li data-i18n="p8">A free second chance every week.</li>
+      </ul>
+      <p class="footnote fade" data-i18n="plusLead">Free for everyone during launch. Then €2.99 a week with 3 days free, or €29.99 a year.</p>
+    </div>
   </div>
 </section>
 
 <!-- Appel final -->
-<section class="final" id="final">
-  <div class="glow" aria-hidden="true"></div>
-  <h2 class="reveal" data-i18n="tonight">Tonight, 6 pm.</h2>
-  <p class="lead reveal" data-i18n="tonightLead">Make your wish before 5:30 pm to be introduced tonight.</p>
-  <div class="ctas reveal">
+<section class="final">
+  <h2 class="fade" data-i18n="tonight">Tonight, 6 pm.</h2>
+  <p class="section-lead fade" data-i18n="tonightLead">Make your wish before 5:30 pm to be introduced tonight.</p>
+  <div class="ctas fade">
     <a class="btn" href="/app/" data-i18n="create">Create my account</a>
-    <a class="store" href="https://testflight.apple.com/join/YSZ9bvXU" rel="noopener" data-track="testflight">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span><small data-i18n="beta">Get the beta on</small>iPhone</span>
-    </a>
+    <a class="link" href="https://testflight.apple.com/join/YSZ9bvXU" rel="noopener" data-track="testflight"><span data-i18n="beta">Get the beta on iPhone</span> <span aria-hidden="true">›</span></a>
   </div>
-  <form class="waitlist reveal" data-waitlist>
+  <form class="waitlist fade" data-waitlist>
     <input type="email" name="email" data-i18n-ph="email" placeholder="Your email" autocomplete="email" required aria-label="Email">
     <button type="submit" data-i18n="notify">Notify me</button>
-    <p class="note" data-note data-i18n="notifyNote">To hear when the app lands on the App Store.</p>
+    <p class="footnote" data-note data-i18n="notifyNote">To hear when the app lands on the App Store.</p>
   </form>
 </section>
 
 </main>
 
 <footer class="foot">
-  <span>© 2026 WISH ME</span>
-  <a href="/conditions/" data-i18n="terms">Terms</a>
-  <a href="/confidentialite/" data-i18n="privacy">Privacy</a>
-  <a href="/support/">Contact</a>
-  <a href="https://www.instagram.com/dontswipewishme/" rel="noopener">Instagram</a>
-  <a href="https://x.com/dontswipewishme" rel="noopener">X</a>
+  <div class="foot-inner">
+    <p data-i18n="footNote">WISH ME is for students aged 18 and over. Your location always stays approximate.</p>
+    <div class="foot-row">
+      <span>© 2026 WISH ME</span>
+      <nav>
+        <a href="/conditions/" data-i18n="terms">Terms</a>
+        <a href="/confidentialite/" data-i18n="privacy">Privacy</a>
+        <a href="/support/">Contact</a>
+        <a href="https://www.instagram.com/dontswipewishme/" rel="noopener">Instagram</a>
+        <a href="https://x.com/dontswipewishme" rel="noopener">X</a>
+      </nav>
+    </div>
+  </div>
 </footer>
 
 <script src="/i18n.js"></script>
-<script src="/vendor/lenis.min.js" defer></script>
-<script src="/vendor/gsap.min.js" defer></script>
-<script src="/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/home.js" defer></script>
 </body>
 </html>
