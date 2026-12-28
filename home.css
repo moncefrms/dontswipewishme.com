@@ -71,6 +71,7 @@ a.store:hover{border-color:#6e6e73;background:#111113}
 
 /* Compatibilité */
 .compat{padding:14vh 24px 18vh;display:flex;flex-direction:column;align-items:center}
+.compat .note{margin-top:22px}
 .compat-card{margin-top:56px;width:100%;max-width:460px;padding:40px 32px 34px;border-radius:36px;background:linear-gradient(180deg,#141416,#0b0b0d);border:1px solid #1f1f22;box-shadow:0 40px 120px rgba(0,0,0,.6);transform-style:preserve-3d}
 .ring{position:relative;width:220px;height:220px;margin:0 auto}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -135,7 +136,19 @@ a.store:hover{border-color:#6e6e73;background:#111113}
 .card p{color:var(--muted);font-size:17px;max-width:240px;margin:0 auto;transform:translateZ(15px)}
 @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
 .plus{padding-top:2vh}
-.plus .cards{margin-top:44px}
+.plus .cards{margin-top:56px}
+.plus-stage{display:flex;justify-content:center;margin-top:56px;perspective:1400px}
+.plus-device{--w:min(280px,66vw)}
+
+/* Avec tes amis */
+.friends{padding:16vh 24px 4vh;max-width:1100px;margin:0 auto}
+.trio{display:grid;gap:72px;margin-top:64px;perspective:1400px}
+.trio-item{display:flex;flex-direction:column;align-items:center}
+.trio-device{--w:min(250px,64vw)}
+.trio-item figcaption{margin-top:30px;max-width:300px}
+.trio-item b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.trio-item p{color:var(--muted);font-size:16px;line-height:1.45;margin-top:8px}
+@media(min-width:900px){.trio{grid-template-columns:repeat(3,1fr);gap:36px}.trio-device{--w:min(250px,26vw)}}
 
 /* Final + liste d'attente */
 .final{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:12vh 24px}

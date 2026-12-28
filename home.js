@@ -172,6 +172,18 @@
     card.addEventListener('pointerleave', function () { rx(0); ry(0); });
   });
 
+  // 7. Amis : chaque écran se redresse en arrivant, sa légende suit.
+  document.querySelectorAll('[data-trio]').forEach(function (item) {
+    gsap.fromTo(item.querySelector('.device'), { rotationX: 38, y: 110, opacity: 0, transformOrigin: '50% 100%' }, {
+      rotationX: 0, y: 0, opacity: 1, duration: 1.4, ease: 'expo.out',
+      scrollTrigger: { trigger: item, start: 'top 88%' },
+    });
+    gsap.fromTo(item.querySelector('figcaption'), { y: 30, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 1.1, delay: 0.15, ease: 'expo.out',
+      scrollTrigger: { trigger: item, start: 'top 80%' },
+    });
+  });
+
   // Barre du haut et sources d'images chargées tard : on recalcule les positions.
   window.addEventListener('load', function () { ST.refresh(); });
 
