@@ -5,6 +5,9 @@
 <script>
 // Liens directs vers la version web (ex. /app/live) : on recharge l'app, qui reprend la bonne page.
 if (location.pathname.indexOf('/app/') === 0) location.replace('/app/?p=' + encodeURIComponent(location.pathname + location.search));
+// « Avec qui tu me vois ? » : dontswipewishme.com/@pseudo ouvre la page de réponse anonyme.
+var at = /^\/@([A-Za-z0-9._]{3,20})\/?$/.exec(location.pathname);
+if (at) location.replace('/ask/?u=' + encodeURIComponent(at[1].toLowerCase()));
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Page introuvable · WISH ME</title>
