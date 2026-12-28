@@ -15,6 +15,22 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <style>html, body { background: #0B0B0C; }</style>
     <script>
+      // Version mise à jour pendant que la page était ouverte (morceau introuvable) : on recharge une fois.
+      (function () {
+        var KEY = 'wm-reloaded';
+        window.addEventListener('error', function (e) {
+          var m = String((e && e.message) || '');
+          if (!/Unexpected token '<'|Requiring unknown module|ChunkLoadError|Loading chunk/.test(m)) return;
+          if (sessionStorage.getItem(KEY)) return;
+          sessionStorage.setItem(KEY, '1');
+          location.reload();
+        });
+        window.addEventListener('load', function () {
+          setTimeout(function () { sessionStorage.removeItem(KEY); }, 15000);
+        });
+      })();
+    </script>
+    <script>
       // Lien direct (ex. /app/live) : le 404 du site renvoie ici avec ?p=, on remet la bonne adresse.
       (function () {
         var p = new URLSearchParams(location.search).get('p');
@@ -48,6 +64,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/app/_expo/static/js/web/__common-dcf8e197b485af84c0246beafff08fe3.js" defer></script><script src="/app/_expo/static/js/web/entry-7072a7bfaa9c064ec9889433068e5aa6.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/app/_expo/static/js/web/__common-dcf8e197b485af84c0246beafff08fe3.js" defer></script><script src="/app/_expo/static/js/web/entry-25e9a8c36b3f46de35fa9f8156de4ed0.js" defer></script>
 </body>
 </html>
