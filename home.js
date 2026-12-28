@@ -154,9 +154,11 @@
   });
 
   // 6. Cartes : elles basculent en place, puis s'inclinent sous la souris.
-  gsap.fromTo('[data-card]', { rotationX: -60, y: 120, opacity: 0, transformOrigin: '50% 100%' }, {
-    rotationX: 0, y: 0, opacity: 1, duration: 1.4, stagger: 0.12, ease: 'expo.out',
-    scrollTrigger: { trigger: '.cards', start: 'top 85%' },
+  document.querySelectorAll('.cards').forEach(function (group) {
+    gsap.fromTo(group.querySelectorAll('[data-card]'), { rotationX: -60, y: 120, opacity: 0, transformOrigin: '50% 100%' }, {
+      rotationX: 0, y: 0, opacity: 1, duration: 1.4, stagger: 0.12, ease: 'expo.out',
+      scrollTrigger: { trigger: group, start: 'top 85%' },
+    });
   });
   document.querySelectorAll('[data-card]').forEach(function (card) {
     var rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3' });
