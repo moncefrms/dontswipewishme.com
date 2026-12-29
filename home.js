@@ -6,7 +6,6 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
 
-  setupStatusBars();
   setupClock();
   setupWaitlist();
   setupWish();
@@ -19,7 +18,7 @@
     fades.forEach(function (el) { el.classList.add('in'); });
     showCompat(1);
     document.querySelectorAll('.words .word').forEach(function (w) { w.classList.add('lit'); });
-    setupSteps(false);
+    setupReel(false);
     return;
   }
 
@@ -53,9 +52,8 @@
   if (words) splitWords(words);
   var wordEls = document.querySelectorAll('.words .word');
   var manifesto = document.querySelector('[data-manifesto]');
-  var hero = document.querySelector('[data-hero]');
   var six = document.querySelector('[data-six-title]');
-  var steps = setupSteps(true);
+  var reel = setupReel(true);
 
   var ticking = false;
   function onScroll() {
@@ -68,13 +66,6 @@
   function update() {
     ticking = false;
     var vh = window.innerHeight;
-
-    // Accroche : les deux iPhone de côté s'écartent pendant qu'on descend.
-    if (hero) {
-      var hr = hero.getBoundingClientRect();
-      var hp = clamp((vh - hr.top) / (vh + hr.height * 0.4) - 0.35);
-      hero.style.setProperty('--spread', (0.62 + 0.38 * clamp(hp * 1.6)).toFixed(3));
-    }
 
     if (manifesto && wordEls.length) {
       var mr = manifesto.getBoundingClientRect();
@@ -90,37 +81,43 @@
       six.style.setProperty('--s', (0.72 + 0.28 * sp).toFixed(3));
     }
 
-    steps();
+    reel();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   update();
 
-  // « Comment ça marche » : l'étape la plus proche du centre de l'écran est active,
-  // l'iPhone fixe affiche sa capture.
-  function setupSteps(animated) {
-    var stepEls = document.querySelectorAll('.how-step');
-    var shots = document.querySelectorAll('.how-phone .shot');
-    var status = document.querySelector('.how-phone .status');
-    var current = -1;
-    function set(i) {
-      if (i === current) return;
-      current = i;
-      stepEls.forEach(function (s, k) { s.classList.toggle('active', k === i); });
-      shots.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-      if (status && shots[i] && shots[i].dataset.top) status.style.backgroundColor = shots[i].dataset.top;
+  // « Comment ça marche » : un iPhone à la fois. En descendant, il part sur le côté et le suivant
+  // arrive ; chacun reste un moment immobile au centre avant de laisser la place.
+  function setupReel(animated) {
+    var section = document.querySelector('[data-reel]');
+    if (!section) return function () {};
+    var sticky = section.querySelector('.reel-sticky');
+    var track = section.querySelector('[data-reel-track]');
+    var dots = section.querySelectorAll('.reel-dots i');
+    var n = track.children.length;
+    if (!animated || n < 2) {
+      section.classList.add('static');
+      return function () {};
     }
-    if (!animated) { set(0); return function () {}; }
+    var shown = -1;
+    var stickTop = parseFloat(getComputedStyle(sticky).top) || 0;
+    window.addEventListener('resize', function () { stickTop = parseFloat(getComputedStyle(sticky).top) || 0; });
     return function () {
-      var mid = window.innerHeight / 2;
-      var best = 0;
-      var bestDist = Infinity;
-      stepEls.forEach(function (s, k) {
-        var r = s.getBoundingClientRect();
-        var d = Math.abs(r.top + r.height / 2 - mid);
-        if (d < bestDist) { bestDist = d; best = k; }
-      });
-      set(best);
+      var r = section.getBoundingClientRect();
+      var total = r.height - sticky.offsetHeight;
+      // 0 quand la zone fixe se cale sous la barre du haut, 1 quand elle repart.
+      var p = clamp((stickTop - r.top) / total);
+      var seg = p * (n - 1);
+      var i = Math.min(n - 2, Math.floor(seg));
+      var t = clamp((seg - i - 0.2) / 0.6);
+      var s = i + t * t * (3 - 2 * t);
+      track.style.transform = 'translate3d(' + (-s * sticky.clientWidth).toFixed(1) + 'px,0,0)';
+      var k = Math.round(s);
+      if (k !== shown) {
+        shown = k;
+        dots.forEach(function (d, j) { d.classList.toggle('on', j === k); });
+      }
     };
   }
 
@@ -152,43 +149,6 @@
       em.textContent = Math.round(to * p) + '%';
       li.querySelector('s').style.width = to * p + '%';
     });
-  }
-
-  // Barre d'état des iPhone : 18:00, réseau, wifi, batterie, sur la couleur du haut de la capture.
-  function setupStatusBars() {
-    var html = '<span class="sb-time">18:00</span><span class="sb-icons">' +
-      '<svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>' +
-      '<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.5 5.6 9.1a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.2-4.2-1.5-1.5a8 8 0 0 1 11.4 0l-1.5 1.5a5.9 5.9 0 0 0-8.4 0ZM1.6 5.1.2 3.7a11 11 0 0 1 15.6 0l-1.4 1.4a9 9 0 0 0-12.8 0Z"/></svg>' +
-      '<svg viewBox="0 0 27 12" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span>';
-    document.querySelectorAll('.phone').forEach(function (phone) {
-      var status = phone.querySelector('.status');
-      if (!status) return;
-      status.innerHTML = html;
-      phone.querySelectorAll('.screen img').forEach(function (img, k) {
-        function sample() {
-          var top = topColor(img);
-          if (!top) return;
-          img.dataset.top = top;
-          if (k === 0) status.style.backgroundColor = top;
-        }
-        if (img.complete && img.naturalWidth) sample();
-        else img.addEventListener('load', sample);
-      });
-    });
-  }
-
-  function topColor(img) {
-    try {
-      var c = document.createElement('canvas');
-      c.width = 24;
-      c.height = 2;
-      var x = c.getContext('2d');
-      x.drawImage(img, 0, 0, img.naturalWidth, 6, 0, 0, 24, 2);
-      var d = x.getImageData(0, 0, 24, 2).data;
-      var r = 0, g = 0, b = 0, n = d.length / 4;
-      for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
-      return 'rgb(' + Math.round(r / n) + ',' + Math.round(g / n) + ',' + Math.round(b / n) + ')';
-    } catch (e) { return null; }
   }
 
   // Tuiles « Avec tes amis » : points et flèches quand elles défilent à l'horizontale.

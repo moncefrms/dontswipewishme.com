@@ -35,16 +35,49 @@
 <!-- Accroche -->
 <section class="hero">
   <p class="eyebrow load" data-i18n="heroEyebrow">For students, from every school</p>
-  <h1 class="hero-title load"><span data-i18n="title1">Stop swiping.</span><br><span class="dim" data-i18n="title2">Make a wish.</span></h1>
-  <p class="hero-lead load" data-i18n="lead">Make a wish, grant the ones around you on the map, and at 6 pm meet one person. 7 days to meet in real life.</p>
+  <h1 class="hero-title load"><span data-i18n="title1">Stop swiping.</span><br><span class="accent" data-i18n="title2">Make a wish.</span></h1>
   <div class="ctas load">
     <a class="btn" href="/app/" data-i18n="create">Create my account</a>
     <a class="link" href="https://testflight.apple.com/join/YSZ9bvXU" rel="noopener" data-track="testflight"><span data-i18n="beta">Get the beta on iPhone</span> <span aria-hidden="true">›</span></a>
   </div>
-  <div class="hero-stage load" data-hero>
-    <div class="phone hero-side hero-left" data-hero-left><div class="screen"><div class="status"></div><img data-shot-src="home" src="/img/home-en.jpg" alt="" width="786" height="1596"></div></div>
-    <div class="phone hero-side hero-right" data-hero-right><div class="screen"><div class="status"></div><img data-shot-src="wish" src="/img/wish-en.jpg" alt="" width="786" height="1596"></div></div>
-    <div class="phone hero-main" data-hero-main><div class="screen"><div class="status"></div><img data-shot-src="map" src="/img/map-en.jpg" alt="" width="786" height="1596"></div></div>
+</section>
+
+<!-- Comment ça marche : un iPhone à la fois, qui part sur le côté pendant le défilement -->
+<section class="reel" id="how" data-reel>
+  <div class="reel-sticky">
+    <div class="reel-track" data-reel-track>
+      <article class="slide">
+        <div class="slide-inner">
+          <div class="slide-text">
+            <span class="num">01</span>
+            <h3 data-i18n="s1t">Make a wish.</h3>
+            <p data-i18n="s1p">Write who you want to meet, before 5:30 pm. Your wish shows up on the map, next to your bubble.</p>
+          </div>
+          <div class="phone slide-phone"><div class="screen"><img data-shot-src="home" src="/img/home-en.jpg" alt="" width="1206" height="2622"></div></div>
+        </div>
+      </article>
+      <article class="slide">
+        <div class="slide-inner">
+          <div class="slide-text">
+            <span class="num">02</span>
+            <h3 data-i18n="s2t">The map of wishes.</h3>
+            <p data-i18n="s2p">Every bubble is a student, with their wish. Your location stays approximate.</p>
+          </div>
+          <div class="phone slide-phone"><div class="screen"><img data-shot-src="map" src="/img/map-en.jpg" alt="" loading="lazy" width="1206" height="2622"></div></div>
+        </div>
+      </article>
+      <article class="slide">
+        <div class="slide-inner">
+          <div class="slide-text">
+            <span class="num">03</span>
+            <h3 data-i18n="s3t">Grant a wish.</h3>
+            <p data-i18n="s3p">Tap a bubble: their wish and your compatibility. If they grant yours too, it’s a match.</p>
+          </div>
+          <div class="phone slide-phone"><div class="screen"><img data-shot-src="wish" src="/img/wish-en.jpg" alt="" loading="lazy" width="1206" height="2622"></div></div>
+        </div>
+      </article>
+    </div>
+    <div class="reel-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -52,54 +85,6 @@
 <section class="manifesto" data-manifesto>
   <div class="manifesto-sticky">
     <p class="words" data-words data-i18n-html="manifesto">Hours of swiping. Dozens of matches. Nobody in real life. <em>We removed everything but the meeting.</em></p>
-  </div>
-</section>
-
-<!-- Comment ça marche -->
-<section class="how" id="how">
-  <header class="section-head fade">
-    <p class="eyebrow" data-i18n="howEyebrow">How it works</p>
-    <h2 data-i18n-html="howTitle">One wish a day.<br>One person at&nbsp;6&nbsp;pm.</h2>
-  </header>
-  <div class="how-grid">
-    <div class="how-steps">
-      <article class="how-step" data-step="0">
-        <div class="phone step-phone"><div class="screen"><div class="status"></div><img data-shot-src="home" src="/img/home-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div>
-        <div class="how-text">
-          <span class="num">01</span>
-          <h3 data-i18n="s1t">Make a wish.</h3>
-          <p data-i18n="s1p">Write who you want to meet, before 5:30 pm. Your wish shows up on the map, in your bubble.</p>
-        </div>
-      </article>
-      <article class="how-step" data-step="1">
-        <div class="phone step-phone"><div class="screen"><div class="status"></div><img data-shot-src="map" src="/img/map-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div>
-        <div class="how-text">
-          <span class="num">02</span>
-          <h3 data-i18n="s2t">The map of wishes.</h3>
-          <p data-i18n="s2p">Every bubble is a student and their wish: blue for men, pink for women. Your location stays approximate.</p>
-        </div>
-      </article>
-      <article class="how-step" data-step="2">
-        <div class="phone step-phone"><div class="screen"><div class="status"></div><img data-shot-src="wish" src="/img/wish-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div>
-        <div class="how-text">
-          <span class="num">03</span>
-          <h3 data-i18n="s3t">Grant a wish.</h3>
-          <p data-i18n="s3p">Tap a bubble: their wish and your compatibility. Grant up to 5 wishes a day, or recommend them to a friend. If they grant yours too, it’s a match.</p>
-        </div>
-      </article>
-    </div>
-    <div class="how-sticky" aria-hidden="true">
-      <div class="phone how-phone">
-        <div class="screen">
-          <div class="status"></div>
-          <div class="shots">
-            <img class="shot on" data-shot="0" data-shot-src="home" src="/img/home-en.jpg" alt="" loading="lazy" width="786" height="1596">
-            <img class="shot" data-shot="1" data-shot-src="map" src="/img/map-en.jpg" alt="" loading="lazy" width="786" height="1596">
-            <img class="shot" data-shot="2" data-shot-src="wish" src="/img/wish-en.jpg" alt="" loading="lazy" width="786" height="1596">
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -148,15 +133,15 @@
     <div class="gallery-track" data-slides>
       <article class="tile">
         <div class="tile-text"><h3 data-i18n="f1t">Your friends get involved.</h3><p data-i18n="f1p">See your compatibility with each of them. When a friend recommends someone, it counts toward your 6 pm match.</p></div>
-        <div class="tile-visual"><div class="phone tile-phone"><div class="screen"><div class="status"></div><img data-shot-src="friends" src="/img/friends-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div></div>
+        <div class="tile-visual"><div class="phone tile-phone"><div class="screen"><img data-shot-src="friends" src="/img/friends-en.jpg" alt="" loading="lazy" width="1206" height="2622"></div></div></div>
       </article>
       <article class="tile">
         <div class="tile-text"><h3 data-i18n="f2t">A group wish.</h3><p data-i18n="f2p">Make a wish with 1 to 3 friends. At 6 pm, you meet a group of the same size.</p></div>
-        <div class="tile-visual"><div class="phone tile-phone"><div class="screen"><div class="status"></div><img data-shot-src="group" src="/img/group-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div></div>
+        <div class="tile-visual"><div class="phone tile-phone"><div class="screen"><img data-shot-src="group" src="/img/group-en.jpg" alt="" loading="lazy" width="1206" height="2622"></div></div></div>
       </article>
       <article class="tile">
         <div class="tile-text"><h3 data-i18n="f3t">Who do you see me with?</h3><p data-i18n="f3p">Share your link in your story. Friends answer anonymously, without the app, and their answers count toward your match.</p></div>
-        <div class="tile-visual"><div class="phone tile-phone"><div class="screen"><div class="status"></div><img data-shot-src="story" src="/img/story-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div></div>
+        <div class="tile-visual"><div class="phone tile-phone"><div class="screen"><img data-shot-src="story" src="/img/story-en.jpg" alt="" loading="lazy" width="1206" height="2622"></div></div></div>
       </article>
     </div>
     <div class="gallery-nav">
@@ -206,10 +191,10 @@
 <section class="plus" id="plus">
   <div class="plus-grid">
     <div class="plus-visual fade">
-      <div class="phone plus-phone"><div class="screen"><div class="status"></div><img data-shot-src="plus" src="/img/plus-en.jpg" alt="" loading="lazy" width="786" height="1596"></div></div>
+      <div class="phone plus-phone"><div class="screen"><img data-shot-src="plus" src="/img/plus-en.jpg" alt="" loading="lazy" width="1206" height="2622"></div></div>
     </div>
     <div class="plus-text">
-      <p class="eyebrow fade">WISH ME+</p>
+      <p class="eyebrow accent fade">WISH ME+</p>
       <h2 class="fade" data-i18n-html="plusTitle">See who wants<br>to meet you.</h2>
       <ul class="plus-list fade">
         <li data-i18n="p1">Who wants to grant your wish. Accept, and it’s a match.</li>
