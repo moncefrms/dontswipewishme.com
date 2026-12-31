@@ -47,7 +47,7 @@
     p6: 'Ta bulle mise en avant, tes demandes en premier.',
     p7: 'Les profils les plus demandés.',
     p8: 'Une seconde chance gratuite chaque semaine.',
-    plusLead: 'Offert à tout le monde pendant le lancement. Ensuite 2,99 € par semaine avec 3 jours offerts, ou 29,99 € par an.',
+    plusLead: '2,99 € par semaine avec 3 jours offerts, ou 29,99 € par an. Sans engagement.',
     tonight: 'Ce soir, 18h.',
     tonightLead: 'Fais ton vœu pour être présenté ce soir.',
     email: 'Ton email',
