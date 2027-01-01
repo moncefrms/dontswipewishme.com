@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0B0B0C" />
+<title>WISH ME · Tableau de bord</title>
+<link rel="icon" href="/favicon.png" />
+<style>
+  :root {
+    --bg: #0b0b0c;
+    --surface: #161618;
+    --raised: #1f1f22;
+    --line: rgba(255, 255, 255, 0.08);
+    --text: #f4f3f1;
+    --text2: #9c9ca1;
+    --text3: #6b6b70;
+    --man: #0a84ff;
+    --woman: #ff375f;
+    --other: #bf5af2;
+    --unknown: #3a3a3e;
+    --bar: #338ced;
+    --grid: #2a2a2e;
+    --axis: #47474b;
+    --good: #0aac23;
+    --radius: 14px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  a { color: inherit; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    padding: 14px max(20px, env(safe-area-inset-left)) 12px;
+    background: rgba(11, 11, 12, 0.82);
+    backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .brand b { font-weight: 700; letter-spacing: 0.04em; }
+  .brand span { color: var(--text2); }
+  .tabs { display: flex; gap: 4px; background: var(--surface); padding: 3px; border-radius: 10px; }
+  .tabs button {
+    border: 0; background: none; padding: 6px 14px; border-radius: 8px; cursor: pointer; color: var(--text2); white-space: nowrap;
+  }
+  .tabs button[aria-selected='true'] { background: var(--raised); color: var(--text); }
+  .tabs .count { color: var(--text3); margin-left: 4px; }
+  .refresh { margin-left: auto; display: flex; align-items: center; gap: 12px; color: var(--text3); font-size: 13px; white-space: nowrap; }
+  .btn {
+    border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 9px; cursor: pointer;
+  }
+  .btn:hover { background: var(--raised); }
+  .btn[disabled] { opacity: 0.5; cursor: default; }
+
+  main { padding: 20px max(20px, env(safe-area-inset-left)) 60px; max-width: 1400px; margin: 0 auto; }
+  .banner { background: #3a1d1f; border: 1px solid #5c2a2d; color: #ffb4b8; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; }
+  .gate { max-width: 420px; margin: 18vh auto 0; text-align: center; }
+  .gate h1 { font-size: 28px; margin: 0 0 8px; }
+  .gate p { color: var(--text2); margin: 0 0 20px; }
+  .gate .btn { display: inline-block; text-decoration: none; padding: 10px 18px; }
+  .loading { color: var(--text3); text-align: center; margin-top: 20vh; }
+
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 14px; }
+  h2 small { color: var(--text3); font-weight: 400; margin-left: 6px; }
+  .grid { display: grid; gap: 14px; }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin-bottom: 14px; }
+  .tile { background: var(--surface); border-radius: var(--radius); padding: 14px 16px; }
+  .tile .label { color: var(--text2); font-size: 13px; }
+  .tile .value { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; margin: 2px 0; }
+  .tile .sub { color: var(--text3); font-size: 12px; }
+  .panels { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); margin-bottom: 14px; }
+  .panel { background: var(--surface); border-radius: var(--radius); padding: 16px 18px; min-width: 0; }
+  .panel.wide { grid-column: 1 / -1; }
+  .panel-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .panel-head h2 { margin: 0; }
+  .panel-head .spacer { flex: 1; }
+
+  .seg { display: inline-flex; background: var(--bg); border-radius: 9px; padding: 2px; gap: 2px; flex-wrap: wrap; }
+  .seg button { border: 0; background: none; padding: 4px 10px; border-radius: 7px; cursor: pointer; color: var(--text2); font-size: 13px; }
+  .seg button[aria-pressed='true'] { background: var(--raised); color: var(--text); }
+
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--text2); font-size: 12px; margin-bottom: 10px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .stack-row { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 12px; margin: 10px 0; }
+  .stack-row .name { color: var(--text2); }
+  .stack { display: flex; gap: 2px; height: 14px; border-radius: 4px; overflow: hidden; background: var(--bg); }
+  .stack div { height: 100%; }
+  .stack-row .vals { color: var(--text2); font-size: 13px; white-space: nowrap; }
+
+  .hbar-row { display: grid; grid-template-columns: minmax(110px, 160px) 1fr 92px; align-items: center; gap: 12px; padding: 4px 0; }
+  .hbar-row .name { color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hbar { height: 12px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+  .hbar div { height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .hbar-row .vals { text-align: right; font-size: 13px; }
+  .hbar-row .vals span { color: var(--text3); }
+
+  svg.chart { display: block; width: 100%; overflow: visible; }
+  svg.chart text { fill: var(--text2); font-size: 11px; }
+  svg.chart .hit { fill: transparent; cursor: default; }
+  svg.chart .hit:hover { fill: rgba(255, 255, 255, 0.04); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; color: var(--text3); font-size: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.small td { padding: 6px 10px; }
+  .num { text-align: right; }
+  .muted { color: var(--text2); }
+  .faint { color: var(--text3); }
+  .nowrap { white-space: nowrap; }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .controls input[type='search'] {
+    flex: 1 1 260px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; outline: none;
+  }
+  .controls input[type='search']:focus { border-color: #3a3a40; }
+  .controls select { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+  .controls .total { color: var(--text3); margin-left: auto; white-space: nowrap; }
+  .controls label.check { color: var(--text2); display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+  .av {
+    position: relative; border-radius: 50%; border: 2px solid; flex: none; display: inline-block; vertical-align: middle; overflow: hidden;
+    background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.55), transparent 42%), var(--orb, #444);
+  }
+  .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .who .id { min-width: 0; }
+  .who .id b { font-weight: 600; }
+  .who .id div { color: var(--text2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .handle { color: var(--text2); text-decoration: none; }
+  .handle:hover { color: var(--text); text-decoration: underline; }
+
+  .people-wrap { background: var(--surface); border-radius: var(--radius); overflow: auto; }
+  table.people tbody tr { cursor: pointer; }
+  table.people tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+  table.people { min-width: 1120px; }
+  table.people td { font-size: 13px; }
+  .wish { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 200px; max-width: 300px; }
+  .prog { width: 70px; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
+  .prog div { height: 100%; background: var(--bar); }
+  .prog.done div { background: var(--good); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--raised); color: var(--text2); font-size: 12px; white-space: nowrap; }
+  .pill.ok { color: var(--text); }
+  .pill.ok::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--good); margin-right: 6px; vertical-align: 1px; }
+
+  .day-head { color: var(--text2); margin: 22px 0 10px; font-size: 13px; }
+  .day-head::first-letter { text-transform: uppercase; }
+  .day-head:first-child { margin-top: 0; }
+  .matches { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
+  .match { background: var(--surface); border-radius: var(--radius); padding: 14px 16px; }
+  .match .pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; cursor: default; }
+  .match .pair .who { cursor: pointer; }
+  .match .pair .who:last-child { flex-direction: row-reverse; text-align: right; }
+  .match .amp { color: var(--text3); }
+  .match .why { color: var(--text2); font-style: italic; margin: 10px 0 0; font-size: 13px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .facts div span { display: block; color: var(--text3); font-size: 11px; }
+  .facts div { font-size: 13px; }
+  .empty { color: var(--text3); padding: 30px 0; text-align: center; }
+
+  .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 20; }
+  aside.drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); z-index: 21; overflow: auto;
+    background: var(--bg); border-left: 1px solid var(--line); padding: 18px 20px 40px;
+  }
+  .drawer-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .drawer-head h3 { margin: 0; font-size: 20px; }
+  .drawer-head .close { margin-left: auto; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 18px; }
+  .photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: var(--surface); }
+  .drawer section { margin-bottom: 20px; }
+  .drawer h4 { font-size: 13px; color: var(--text2); font-weight: 500; margin: 0 0 8px; }
+  dl.kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin: 0; font-size: 13px; }
+  dl.kv dt { color: var(--text3); }
+  dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+  .list-item { background: var(--surface); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; font-size: 13px; }
+  .list-item .faint { font-size: 12px; }
+
+  .tip {
+    position: fixed; z-index: 30; pointer-events: none; background: #2a2a2e; color: var(--text); font-size: 12px;
+    padding: 6px 9px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); max-width: 260px;
+  }
+
+  @media (max-width: 760px) {
+    header.top { gap: 10px; }
+    .refresh { margin-left: 0; width: 100%; justify-content: space-between; }
+    .tabs { width: 100%; }
+    .tabs button { flex: 1; padding: 6px 6px; }
+    main { padding: 14px 14px 48px; }
+    .tile { padding: 12px 14px; }
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .tile .value { font-size: 24px; }
+    .stack-row { grid-template-columns: 80px 1fr; }
+    .stack-row .vals { grid-column: 2; }
+    .hbar-row { grid-template-columns: 100px 1fr 74px; }
+    table.people { min-width: 0; }
+    table.people thead { display: none; }
+    table.people tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    table.people td { display: block; padding: 0; border: 0; }
+    table.people td.c-who { grid-column: 1 / -1; }
+    table.people td.num { text-align: left; }
+    table.people td.c-wish { grid-column: 1 / -1; }
+    table.people td[data-label]::before { content: attr(data-label); display: block; color: var(--text3); font-size: 11px; }
+    .wish { max-width: none; }
+    .match .pair { grid-template-columns: 1fr; }
+    .match .pair .who:last-child { flex-direction: row; text-align: left; }
+    .match .amp { display: none; }
+    dl.kv { grid-template-columns: 110px 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>WISH ME</b><span>Tableau de bord</span></div>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="overview" aria-selected="true">Vue d’ensemble</button>
+    <button role="tab" data-tab="people" aria-selected="false">Profils<span class="count" id="count-people"></span></button>
+    <button role="tab" data-tab="matches" aria-selected="false">Rencontres<span class="count" id="count-matches"></span></button>
+  </nav>
+  <div class="refresh"><span id="updated"></span><button class="btn" id="reload">Actualiser</button></div>
+</header>
+<main>
+  <div id="banner" class="banner" hidden></div>
+  <div id="view"><p class="loading">Chargement…</p></div>
+</main>
+<div id="backdrop" class="backdrop" hidden></div>
+<aside id="drawer" class="drawer" hidden></aside>
+<div id="tip" class="tip" hidden></div>
+
+<script src="supabase.js"></script>
+<script>
+  'use strict';
+  const SUPABASE_URL = 'https://exobdmuoykyoaiovtxqb.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_mWLXZ9N0UQyU9xTqxL_T-g_z4V52EHn';
+  const APP_URL = '/app/';
+  const QUESTIONS = {"height":{"title":"Ta taille","options":{"lt160":"Moins d’1,60 m","160_169":"De 1,60 à 1,69 m","170_179":"De 1,70 à 1,79 m","180_189":"De 1,80 à 1,89 m","190p":"1,90 m et plus"}},"hair":{"title":"Tes cheveux","options":{"blond":"Blonds","chestnut":"Châtains","brown":"Bruns","black":"Noirs","red":"Roux","other":"Autre"}},"eyes":{"title":"Tes yeux","options":{"light":"Clairs : bleus, verts, gris","dark":"Foncés : marron, noirs"}},"style":{"title":"Ton style","options":{"chic":"Plutôt chic","casual":"Simple, casual","street":"Streetwear","sport":"Sportswear"}},"sport":{"title":"Le sport","options":{"often":"Plusieurs fois par semaine","sometimes":"De temps en temps","rarely":"Rarement"}},"tattoos":{"title":"Des tatouages ?","options":{"yes":"Oui","no":"Non"}},"beard":{"title":"Ta barbe","options":{"beard":"Barbe","stubble":"Barbe de quelques jours","goatee_mustache":"Bouc et moustache","goatee":"Bouc seulement","shaved":"Rasé de près"}},"field":{"title":"Tu étudies","options":{"business":"Commerce, gestion","engineering":"Ingénierie","science":"Sciences","health":"Médecine, santé","law":"Droit","politics":"Sciences politiques","humanities":"Lettres, langues, sciences humaines","arts":"Art, design, architecture","other":"Autre chose"}},"weekend":{"title":"Ton dimanche idéal","options":{"slow":"Grasse matinée et brunch qui s’éternise","outdoor":"Rando, vélo ou sport dehors","culture":"Expo, ciné ou librairie","improvise":"Rien de prévu, on verra bien"}},"recharge":{"title":"Après une grosse semaine, tu te ressources","options":{"alone":"Seul·e, au calme","close_friends":"Avec quelques proches","going_out":"En sortant","moving":"En bougeant, en faisant du sport"}},"conversation":{"title":"Ce qui te fait vibrer dans une conversation","options":{"humor":"L’humour","ideas":"Les idées, les débats","stories":"Les histoires vécues","projects":"Les projets, les ambitions"}},"plans":{"title":"Planifier ou improviser ?","options":{"plan":"J’aime quand tout est prévu","mix":"Un peu des deux","improvise":"Au feeling, toujours"}},"nightlife":{"title":"Les soirées et la fête","options":{"rarely":"Rarement","sometimes":"De temps en temps","often":"Volontiers, souvent"}},"smoking":{"title":"La cigarette","options":{"never":"Je ne fume pas","sometimes":"De temps en temps","yes":"Je fume"}},"trip":{"title":"Le voyage idéal","options":{"road_trip":"Un road trip sans itinéraire","city":"Un city break, musées et bonnes adresses","beach":"La plage, rien d’autre","mountain":"La montagne, la rando"}},"music":{"title":"Le son de ta vie","options":{"rap":"Rap","pop":"Pop","electro":"Électro","rock":"Rock, indé","all":"Un peu de tout"}},"food":{"title":"À table, tu es plutôt","options":{"foodie":"Gourmand·e, toujours partant·e","healthy":"Healthy","cook":"Celui ou celle qui cuisine","delivery":"Team livraison"}},"first_date":{"title":"Le premier date parfait","options":{"drink":"Un verre en terrasse","activity":"Une activité : escalade, atelier, bowling","walk":"Une longue balade","dinner":"Un vrai dîner"}},"pace":{"title":"En amour, tu avances","options":{"slow":"Doucement, sans brûler les étapes","natural":"Naturellement","fast":"Vite, si c’est évident"}},"love_language":{"title":"Ce qui te touche le plus","options":{"words":"Les mots doux","attention":"Les petites attentions","time":"Le temps passé ensemble","touch":"La tendresse","surprises":"Les surprises"}},"texting":{"title":"Les messages","options":{"all_day":"Toute la journée","when_needed":"Quand j’ai un truc à dire","calls":"Je préfère appeler"}},"conflict":{"title":"Dans une dispute, tu","options":{"talk":"En parles tout de suite","time":"As besoin d’un peu de temps","joke":"Fais la paix avec une blague"}},"jealousy":{"title":"La jalousie, chez toi","options":{"none":"Pas du tout","little":"Un peu, c’est mignon","lot":"Beaucoup"}},"bring":{"title":"Ce que tu apportes dans un couple","options":{"humor":"De l’humour","stability":"De la stabilité","adventure":"De l’aventure","tenderness":"De la tendresse"}},"future":{"title":"Dans cinq ans, tu te vois","options":{"career":"À fond dans ma carrière","abroad":"À l’étranger","settled":"En couple, installé·e","free":"Libre comme l’air"}},"kids":{"title":"Des enfants, un jour ?","options":{"yes":"Oui","maybe":"Peut-être","no":"Non","have":"J’en ai déjà"}},"dealbreaker":{"title":"Ce qui te refroidit tout de suite","options":{"unpunctual":"Le retard","unkind":"Le manque de gentillesse","not_curious":"Le manque de curiosité","no_ambition":"Le manque d’ambition"}}};
+
+  // La session est celle de l'app (même site) : on s'y connecte avec le compte admin, puis on vient ici.
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+  });
+
+  const TZ = 'Europe/Paris';
+  const STEPS = ['handle', 'basics', 'birthdate', 'legal', 'location', 'wish'];
+  const STAGE_LABELS = {
+    handle: '@ Instagram', basics: 'Prénom, genre', birthdate: 'Date de naissance', legal: 'Règles',
+    location: 'Position', wish: 'Vœu', finish: 'Analyse finale', done: 'Inscrit',
+  };
+  const STATUS_LABELS = {
+    scheduled: 'Programmé', revealed: 'Révélé', chatting: 'Discussion', met: 'Vus en vrai',
+    expired_no_message: 'Expiré sans message', expired_no_meeting: 'Expiré sans date', closed: 'Fermé',
+  };
+  const RUN_LABELS = { succeeded: 'Réussi', failed: 'Échec', running: 'En cours', pending: 'En attente', skipped: 'Sauté' };
+  const KIND_LABELS = { daily: 'Match du jour', flash: 'Flash', live: 'En direct', wish: 'Vœu exaucé' };
+  const GENDER = { man: 'Homme', woman: 'Femme', other: 'Autre' };
+  const SEEKING = { men: 'Hommes', women: 'Femmes', everyone: 'Tout le monde' };
+  const INTENT = { love: 'Amour', casual: 'Casual', friends: 'Amitié', business: 'Business' };
+  const METRICS = [
+    ['signups', 'Comptes créés'], ['active', 'Actifs'], ['wishes', 'Vœux'],
+    ['matches', 'Matchs'], ['messages', 'Messages'], ['grants', 'Exaucés'],
+  ];
+
+  const state = {
+    tab: 'overview', dash: null, signups: null, encounters: [], urls: {}, signedAt: 0, loadedAt: null, loading: false,
+    metric: 'signups', showTable: false,
+    people: { q: '', status: 'all', gender: 'all', sort: 'recent' },
+    matches: { filter: 'all', team: false },
+    drawer: null,
+  };
+
+  // ---------- Outils ----------
+  const $ = (s) => document.querySelector(s);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const nf = new Intl.NumberFormat('fr-FR');
+  const num = (v) => nf.format(v ?? 0);
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  const plural = (n, one, many) => `${num(n)} ${n > 1 ? many : one}`;
+  const dayKey = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(d));
+  const dtf = new Intl.DateTimeFormat('fr-FR', { timeZone: TZ, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const when = (d) => {
+    if (!d) return '—';
+    const p = Object.fromEntries(dtf.formatToParts(new Date(d)).map((x) => [x.type, x.value]));
+    return `${p.day}/${p.month} à ${p.hour}:${p.minute}`;
+  };
+  const hhmm = (d) => new Intl.DateTimeFormat('fr-FR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(d);
+  const longDay = (iso) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(`${iso}T12:00:00Z`));
+  const shortDay = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+  const ago = (d) => {
+    if (!d) return '—';
+    const s = (Date.now() - new Date(d).getTime()) / 1000;
+    if (s < 60) return 'à l’instant';
+    if (s < 3600) return `il y a ${Math.floor(s / 60)} min`;
+    if (s < 86400) return `il y a ${Math.floor(s / 3600)} h`;
+    return `il y a ${Math.floor(s / 86400)} j`;
+  };
+  const yesNo = (v) => (v === true ? 'Oui' : v === false ? 'Non' : '—');
+  const genderColor = (g) => (g === 'man' ? 'var(--man)' : g === 'woman' ? 'var(--woman)' : g === 'other' ? 'var(--other)' : 'var(--unknown)');
+  const igLink = (h) => (h ? `<a class="handle" href="https://instagram.com/${encodeURIComponent(h)}" target="_blank" rel="noopener noreferrer">@${esc(h)}</a>` : '<span class="faint">pas de @</span>');
+
+  const isTeam = (m) => m.role === 'admin' || (m.email || '').toLowerCase().endsWith('@dontswipewishme.com');
+  const hasWish = (m) => m.has_wish || (m.wishes || []).length > 0;
+  const isDone = {
+    handle: (m) => !!m.handle,
+    basics: (m) => !!(m.first_name || '').trim() && !!m.gender && !!m.quota_gender && !!m.seeking,
+    birthdate: (m) => !!m.birthdate,
+    legal: (m) => !!m.terms_accepted_at && !!m.ai_consent_at,
+    location: (m) => !!m.has_location,
+    wish: hasWish,
+  };
+  const stageOf = (m) => (m.onboarding_completed_at ? 'done' : STEPS.find((s) => !isDone[s](m)) || 'finish');
+  const stageIndex = (st) => (st === 'done' || st === 'finish' ? STEPS.length : STEPS.indexOf(st));
+  function mapState(m) {
+    if (!m.onboarding_completed_at) return { label: 'Pas inscrit', ok: false };
+    if (m.moderation_status === 'banned') return { label: 'Banni', ok: false };
+    if (m.moderation_status === 'frozen') return { label: 'Gelé', ok: false };
+    if (m.access_status !== 'admitted') return { label: 'En attente', ok: false };
+    if (m.map_visible === false) return { label: 'Bulle masquée', ok: false };
+    if (!m.has_location) return { label: 'Sans position', ok: false };
+    if (!hasWish(m)) return { label: 'Sans vœu', ok: false };
+    return { label: 'Sur la carte', ok: true };
+  }
+  const missingProfile = (m) => [!m.has_match_me && 'questions', (m.photos || []).length < 3 && 'photos'].filter(Boolean);
+
+  function avatar(path, gender, size = 40) {
+    const url = path && state.urls[path];
+    const style = `width:${size}px;height:${size}px;border-color:${genderColor(gender)}`;
+    const img = url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()" />` : '';
+    return `<span class="av" style="${style};--orb:${genderColor(gender)}">${img}</span>`;
+  }
+
+  function teamIds() {
+    return new Set((state.signups?.members || []).filter(isTeam).map((m) => m.id));
+  }
+  function visibleEncounters(includeTeam) {
+    const team = teamIds();
+    return state.encounters.filter((x) => includeTeam || (!team.has(x.a.id) && !team.has(x.b.id)));
+  }
+
+  // ---------- Données ----------
+  async function signPaths(paths) {
+    if (Date.now() - state.signedAt > 45 * 60 * 1000) {
+      state.urls = {};
+      state.signedAt = Date.now();
+    }
+    const todo = [...new Set(paths.filter((p) => p && !state.urls[p]))];
+    for (let i = 0; i < todo.length; i += 100) {
+      const { data, error } = await sb.storage.from('photos').createSignedUrls(todo.slice(i, i + 100), 3600);
+      if (error) throw error;
+      for (const d of data || []) if (d.path && d.signedUrl) state.urls[d.path] = d.signedUrl;
+    }
+  }
+
+  async function load() {
+    if (state.loading) return;
+    state.loading = true;
+    $('#reload').disabled = true;
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return gate('signin');
+      const [d, s, e] = await Promise.all([
+        sb.rpc('admin_dashboard'),
+        sb.rpc('admin_signups', { p_limit: 1000 }),
+        sb.rpc('admin_encounters'),
+      ]);
+      const err = d.error || s.error || e.error;
+      if (err) {
+        if (err.code === '42501' || /forbidden/i.test(err.message || '')) return gate('forbidden');
+        throw err;
+      }
+      state.dash = d.data;
+      state.signups = s.data;
+      state.encounters = e.data || [];
+      await signPaths([
+        ...state.signups.members.map((m) => m.thumb),
+        ...state.encounters.flatMap((x) => [x.a.thumb, x.b.thumb]),
+      ]);
+      state.loadedAt = new Date();
+      $('#banner').hidden = true;
+      render();
+      if (state.drawer) await openDrawer(state.drawer, true);
+    } catch (err) {
+      const b = $('#banner');
+      b.textContent = `Impossible d’actualiser : ${err.message || err}`;
+      b.hidden = false;
+      if (!state.dash) $('#view').innerHTML = '';
+    } finally {
+      state.loading = false;
+      $('#reload').disabled = false;
+    }
+  }
+
+  function gate(kind) {
+    $('#tabs').hidden = true;
+    $('.refresh').hidden = true;
+    $('#view').innerHTML =
+      kind === 'signin'
+        ? `<div class="gate"><h1>Tableau de bord</h1><p>Connecte-toi sur l’app avec le compte admin, puis reviens ici.</p><a class="btn" href="${esc(APP_URL)}">Ouvrir l’app</a></div>`
+        : `<div class="gate"><h1>Accès réservé</h1><p>Ce compte n’est pas admin.</p><button class="btn" id="switch">Changer de compte</button></div>`;
+    const sw = $('#switch');
+    if (sw) sw.onclick = async () => { await sb.auth.signOut(); location.href = APP_URL; };
+  }
+
+  // ---------- Rendu ----------
+  function render() {
+    $('#tabs').hidden = false;
+    $('.refresh').hidden = false;
+    const members = state.signups.members.filter((m) => !isTeam(m));
+    $('#count-people').textContent = ` ${num(members.length)}`;
+    $('#count-matches').textContent = ` ${num(visibleEncounters(false).length)}`;
+    $('#updated').textContent = state.loadedAt ? `Actualisé à ${hhmm(state.loadedAt)}` : '';
+    document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
+    if (state.tab === 'overview') renderOverview();
+    else if (state.tab === 'people') renderPeople();
+    else renderMatches();
+  }
+
+  function tile(label, value, sub) {
+    return `<div class="tile"><div class="label">${esc(label)}</div><div class="value">${value}</div><div class="sub">${esc(sub || '')}</div></div>`;
+  }
+
+  function renderOverview() {
+    const d = state.dash;
+    const site = state.signups.site;
+    const members = state.signups.members.filter((m) => !isTeam(m));
+    const done = members.filter((m) => m.onboarding_completed_at);
+    const enc = visibleEncounters(false);
+    const today = d.today;
+    const count = (list, g) => list.filter((m) => m.gender === g).length;
+    const wishes = members.reduce((s, m) => s + (m.wishes || []).length, 0);
+    const onMap = done.filter((m) => mapState(m).ok).length;
+    const talked = enc.filter((x) => x.first_message_at).length;
+
+    const tiles = [
+      tile('Comptes créés', num(members.length), `+${num(members.filter((m) => dayKey(m.created_at) === today).length)} aujourd’hui`),
+      tile('Inscrits', num(done.length), `${num(count(done, 'man'))} hommes · ${num(count(done, 'woman'))} femmes${count(done, 'other') ? ` · ${num(count(done, 'other'))} autres` : ''}`),
+      tile('Pas encore inscrits', num(members.length - done.length), `${num(members.filter((m) => stageOf(m) === 'wish').length)} au vœu`),
+      tile('Sur la carte', num(onMap), `sur ${num(done.length)} inscrits`),
+      tile('Vœux', num(wishes), `${num(d.wishes.today)} aujourd’hui`),
+      tile('Matchs', num(enc.length), `${num(enc.filter((x) => x.run_date === today).length)} ce soir`),
+      tile('Conversations', num(talked), `${pct(talked, enc.length)} % des matchs`),
+      tile('Messages', num(d.chat.messages_total), `${num(d.chat.messages_today)} aujourd’hui`),
+      tile('Vus en vrai', num(enc.filter((x) => x.met_at).length), 'validés par QR code'),
+      tile('Visites du site', num(site.visitors_today), `aujourd’hui · ${num(site.visitors_7d)} sur 7 jours`),
+      tile('Actifs', num(d.activity.today), `aujourd’hui · ${num(d.activity.online_now)} en ligne`),
+      tile('WISH ME+', num(d.revenue.plus_active), plural(d.revenue.purchases_total, 'achat', 'achats')),
+    ].join('');
+
+    const genderRows = [
+      { name: 'Comptes', list: members },
+      { name: 'Inscrits', list: done },
+      { name: 'Sur la carte', list: done.filter((m) => mapState(m).ok) },
+    ];
+    const anyOther = members.some((m) => m.gender === 'other');
+    const anyUnknown = members.some((m) => !m.gender);
+    const legend = [
+      ['var(--man)', 'Hommes'], ['var(--woman)', 'Femmes'],
+      ...(anyOther ? [['var(--other)', 'Autre']] : []),
+      ...(anyUnknown ? [['var(--unknown)', 'Pas encore dit']] : []),
+    ].map(([c, l]) => `<span><span class="dot" style="background:${c}"></span>${l}</span>`).join('');
+    const stacks = genderRows.map(({ name, list }) => {
+      const parts = [
+        ['man', 'Hommes', count(list, 'man')], ['woman', 'Femmes', count(list, 'woman')],
+        ['other', 'Autre', count(list, 'other')], [null, 'Pas encore dit', list.filter((m) => !m.gender).length],
+      ].filter((p) => p[2] > 0);
+      const total = list.length || 1;
+      const segs = parts.map(([g, l, n]) =>
+        `<div style="width:${(n / total) * 100}%;background:${genderColor(g)}" data-tip="${esc(`${name} · ${l} : ${n} (${pct(n, total)} %)`)}"></div>`).join('');
+      const vals = parts.filter((p) => p[0]).map(([g, , n]) => `${num(n)} ${g === 'man' ? 'H' : g === 'woman' ? 'F' : 'A'}`).join(' · ');
+      return `<div class="stack-row"><span class="name">${esc(name)}</span><div class="stack">${segs}</div><span class="vals">${vals}</span></div>`;
+    }).join('');
+
+    // Entonnoir : même règle que l'app (le premier écran encore vide).
+    const reached = (step) => members.filter((m) => stageIndex(stageOf(m)) > STEPS.indexOf(step)).length;
+    const funnel = [
+      ['Comptes créés', members.length],
+      ['@ Instagram', reached('handle')],
+      ['Prénom, genre', reached('basics')],
+      ['Date de naissance', reached('birthdate')],
+      ['Règles acceptées', reached('legal')],
+      ['Position', reached('location')],
+      ['Vœu', reached('wish')],
+      ['Inscrits', done.length],
+      ['Questions', done.filter((m) => m.has_match_me).length],
+      ['3 photos', done.filter((m) => (m.photos || []).length >= 3).length],
+      ['Profil complet', done.filter((m) => missingProfile(m).length === 0).length],
+    ];
+    const max = Math.max(1, members.length);
+    const funnelHtml = funnel.map(([l, n]) =>
+      `<div class="hbar-row" data-tip="${esc(`${l} : ${n} (${pct(n, max)} % des comptes)`)}"><span class="name">${esc(l)}</span><div class="hbar"><div style="width:${(n / max) * 100}%"></div></div><span class="vals">${num(n)} <span>${pct(n, max)} %</span></span></div>`).join('');
+
+    const schools = (d.schools || []).slice(0, 14);
+    const smax = Math.max(1, ...schools.map((s) => s.members));
+    const schoolsHtml = schools.length
+      ? schools.map((s) =>
+          `<div class="hbar-row" data-tip="${esc(`${s.name} : ${s.members}`)}"><span class="name">${esc(s.name)}</span><div class="hbar"><div style="width:${(s.members / smax) * 100}%"></div></div><span class="vals">${num(s.members)}</span></div>`).join('')
+      : '<p class="empty">Aucune école.</p>';
+
+    const runs = (d.matching.last_runs || []).map((r) =>
+      `<tr><td class="nowrap">${esc(shortDay(r.date))}</td><td>${esc(r.city)}</td><td>${esc(RUN_LABELS[r.status] || r.status)}</td><td class="num">${r.pairs ?? '—'}</td><td class="faint">${esc(r.error || '')}</td></tr>`).join('');
+    const sources = (site.sources_today || []).map((s) =>
+      `<tr><td>${esc(s.source)}</td><td class="num">${num(s.visitors)}</td></tr>`).join('');
+
+    $('#view').innerHTML = `
+      <div class="grid tiles">${tiles}</div>
+      <div class="grid panels">
+        <div class="panel wide">
+          <div class="panel-head"><h2>Par jour <small>14 derniers jours</small></h2><span class="spacer"></span>
+            <div class="seg" id="metric">${METRICS.map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === state.metric}">${l}</button>`).join('')}</div>
+            <button class="btn" id="toggle-table">${state.showTable ? 'Graphique' : 'Tableau'}</button>
+          </div>
+          <div id="series"></div>
+        </div>
+        <div class="panel"><h2>Hommes et femmes</h2><div class="legend">${legend}</div>${stacks}</div>
+        <div class="panel"><h2>Parcours d’inscription <small>${num(members.length)} comptes</small></h2>${funnelHtml}</div>
+        <div class="panel"><h2>Écoles</h2>${schoolsHtml}</div>
+        <div class="panel">
+          <h2>Site aujourd’hui <small>${num(site.clicks_today)} clics · ${num(site.waitlist)} en liste d’attente</small></h2>
+          ${sources ? `<table class="small"><thead><tr><th>Source</th><th class="num">Visiteurs</th></tr></thead><tbody>${sources}</tbody></table>` : '<p class="empty">Pas encore de visite.</p>'}
+        </div>
+        <div class="panel">
+          <h2>Matching quotidien <small>derniers passages</small></h2>
+          ${runs ? `<table class="small"><thead><tr><th>Jour</th><th>Ville</th><th>Statut</th><th class="num">Paires</th><th></th></tr></thead><tbody>${runs}</tbody></table>` : '<p class="empty">Aucun passage.</p>'}
+        </div>
+      </div>`;
+
+    $('#metric').onclick = (e) => {
+      const k = e.target.closest('button')?.dataset.k;
+      if (!k) return;
+      state.metric = k;
+      document.querySelectorAll('#metric button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+      renderSeries();
+    };
+    $('#toggle-table').onclick = () => {
+      state.showTable = !state.showTable;
+      $('#toggle-table').textContent = state.showTable ? 'Graphique' : 'Tableau';
+      renderSeries();
+    };
+    renderSeries();
+  }
+
+  function niceStep(raw) {
+    const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1))));
+    for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p;
+    return 10 * p;
+  }
+
+  function renderSeries() {
+    const box = $('#series');
+    if (!box) return;
+    const series = state.dash.series || [];
+    if (state.showTable) {
+      box.innerHTML = `<div style="overflow:auto"><table class="small"><thead><tr><th>Jour</th>${METRICS.map(([, l]) => `<th class="num">${l}</th>`).join('')}</tr></thead><tbody>${series
+        .slice().reverse()
+        .map((p) => `<tr><td class="nowrap">${esc(shortDay(p.day))}</td>${METRICS.map(([k]) => `<td class="num">${num(p[k])}</td>`).join('')}</tr>`)
+        .join('')}</tbody></table></div>`;
+      return;
+    }
+    const label = METRICS.find(([k]) => k === state.metric)[1];
+    const W = Math.max(280, box.clientWidth);
+    const H = 220, L = 34, R = 8, T = 18, B = 24;
+    const pw = W - L - R, ph = H - T - B;
+    const vals = series.map((p) => p[state.metric] || 0);
+    const step = niceStep(Math.max(...vals, 1) / 3);
+    const ymax = Math.max(step, Math.ceil(Math.max(...vals, 1) / step) * step);
+    const y = (v) => T + ph - (v / ymax) * ph;
+    const band = pw / Math.max(1, series.length);
+    const bw = Math.min(28, band * 0.62);
+    let g = '';
+    for (let t = 0; t <= ymax; t += step) {
+      g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? 'var(--axis)' : 'var(--grid)'}" stroke-width="1" />`;
+      g += `<text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${num(t)}</text>`;
+    }
+    const every = band < 36 ? 2 : 1;
+    series.forEach((p, i) => {
+      const v = vals[i];
+      const x = L + i * band + (band - bw) / 2;
+      const y0 = y(0), top = y(v), h = y0 - top;
+      if (h > 0) {
+        const r = Math.min(4, bw / 2, h);
+        g += `<path d="M${x},${y0} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${y0} Z" fill="var(--bar)" />`;
+      }
+      if ((series.length - 1 - i) % every === 0) g += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${shortDay(p.day)}</text>`;
+      if (i === series.length - 1) g += `<text x="${x + bw / 2}" y="${top - 6}" text-anchor="middle" style="fill:var(--text)">${num(v)}</text>`;
+      g += `<rect class="hit" x="${L + i * band}" y="${T}" width="${band}" height="${ph}" data-tip="${esc(`${longDay(p.day)} · ${num(v)} ${label.toLowerCase()}`)}" />`;
+    });
+    box.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(label)} par jour">${g}</svg>`;
+  }
+
+  // ---------- Profils ----------
+  function peopleList() {
+    const { q, status, gender, sort } = state.people;
+    const needle = q.trim().toLowerCase();
+    let list = state.signups.members.filter((m) => (status === 'team' ? isTeam(m) : !isTeam(m)));
+    if (status === 'done') list = list.filter((m) => m.onboarding_completed_at);
+    if (status === 'progress') list = list.filter((m) => !m.onboarding_completed_at);
+    if (status === 'offmap') list = list.filter((m) => m.onboarding_completed_at && !mapState(m).ok);
+    if (gender !== 'all') list = list.filter((m) => m.gender === gender);
+    if (needle) {
+      list = list.filter((m) =>
+        [m.first_name, m.handle, m.email, m.school, ...(m.wishes || []).map((w) => w.text)]
+          .some((v) => (v || '').toLowerCase().includes(needle)));
+    }
+    const t = (d) => (d ? new Date(d).getTime() : 0);
+    const sorters = {
+      recent: (a, b) => t(b.created_at) - t(a.created_at),
+      active: (a, b) => t(b.last_active_at) - t(a.last_active_at),
+      progress: (a, b) => stageIndex(stageOf(b)) - stageIndex(stageOf(a)) || (b.onboarding_completed_at ? 1 : 0) - (a.onboarding_completed_at ? 1 : 0) || t(b.created_at) - t(a.created_at),
+      name: (a, b) => (a.first_name || '~').localeCompare(b.first_name || '~', 'fr'),
+    };
+    return list.sort(sorters[sort]);
+  }
+
+  function renderPeople() {
+    const p = state.people;
+    const opt = (v, l, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${l}</option>`;
+    $('#view').innerHTML = `
+      <div class="controls">
+        <input type="search" id="q" placeholder="Prénom, @, école, e-mail, vœu" value="${esc(p.q)}" />
+        <select id="status">${opt('all', 'Tous', p.status)}${opt('done', 'Inscrits', p.status)}${opt('progress', 'Pas encore inscrits', p.status)}${opt('offmap', 'Inscrits absents de la carte', p.status)}${opt('team', 'Comptes équipe', p.status)}</select>
+        <select id="gender">${opt('all', 'Hommes et femmes', p.gender)}${opt('man', 'Hommes', p.gender)}${opt('woman', 'Femmes', p.gender)}${opt('other', 'Autre', p.gender)}</select>
+        <select id="sort">${opt('recent', 'Plus récents', p.sort)}${opt('active', 'Dernière activité', p.sort)}${opt('progress', 'Plus avancés', p.sort)}${opt('name', 'Prénom', p.sort)}</select>
+        <span class="total" id="total"></span>
+      </div>
+      <div class="people-wrap"><table class="people"><thead><tr>
+        <th>Profil</th><th>Âge</th><th>Cherche</th><th>École</th><th>Avancement</th><th>Vœu</th><th>Carte</th><th class="num">Matchs</th><th>Créé</th><th>Actif</th>
+      </tr></thead><tbody id="rows"></tbody></table></div>`;
+    const q = $('#q');
+    q.oninput = () => { p.q = q.value; renderRows(); };
+    $('#status').onchange = (e) => { p.status = e.target.value; renderRows(); };
+    $('#gender').onchange = (e) => { p.gender = e.target.value; renderRows(); };
+    $('#sort').onchange = (e) => { p.sort = e.target.value; renderRows(); };
+    $('#rows').onclick = (e) => {
+      if (e.target.closest('a')) return;
+      const tr = e.target.closest('tr[data-id]');
+      if (tr) openDrawer(tr.dataset.id);
+    };
+    renderRows();
+  }
+
+  function renderRows() {
+    const list = peopleList();
+    $('#total').textContent = plural(list.length, 'profil', 'profils');
+    $('#rows').innerHTML = list.length
+      ? list.map((m) => {
+          const st = stageOf(m);
+          const doneP = st === 'done';
+          const miss = doneP ? missingProfile(m) : [];
+          const ms = mapState(m);
+          const w = (m.wishes || [])[0];
+          return `<tr data-id="${esc(m.id)}">
+            <td class="c-who"><div class="who">${avatar(m.thumb, m.gender)}<div class="id"><b>${esc(m.first_name || 'Sans prénom')}</b><div>${igLink(m.handle)}</div></div></div></td>
+            <td data-label="Âge">${m.age ?? '—'}</td>
+            <td data-label="Cherche" class="nowrap">${esc(GENDER[m.gender] || '—')} → ${esc(SEEKING[m.seeking] || '—')}</td>
+            <td data-label="École">${esc(m.school || '—')}</td>
+            <td data-label="Avancement"><div class="prog${doneP ? ' done' : ''}"><div style="width:${(stageIndex(st) / STEPS.length) * 100}%"></div></div>${doneP ? 'Inscrit' : `Bloqué : ${esc(STAGE_LABELS[st])}`}${miss.length ? `<div class="faint">sans ${miss.join(', sans ')}</div>` : ''}</td>
+            <td data-label="Vœu" class="c-wish">${w ? `<div class="wish">${esc(w.text)}</div>` : '<span class="faint">—</span>'}</td>
+            <td data-label="Carte"><span class="pill${ms.ok ? ' ok' : ''}">${esc(ms.label)}</span></td>
+            <td data-label="Matchs" class="num">${num(m.matches)}${m.messages_sent ? `<div class="faint">${plural(m.messages_sent, 'message', 'messages')}</div>` : ''}</td>
+            <td data-label="Créé" class="nowrap">${when(m.created_at)}</td>
+            <td data-label="Actif" class="nowrap muted">${ago(m.last_active_at)}</td>
+          </tr>`;
+        }).join('')
+      : '<tr><td colspan="10" class="empty">Personne.</td></tr>';
+  }
+
+  // ---------- Fiche ----------
+  async function openDrawer(id, silent) {
+    const m = state.signups.members.find((x) => x.id === id);
+    if (!m) return closeDrawer();
+    state.drawer = id;
+    if (!silent) renderDrawer(m);
+    try {
+      await signPaths(m.photos || []);
+    } catch {}
+    if (state.drawer === id) renderDrawer(m);
+  }
+  function closeDrawer() {
+    state.drawer = null;
+    $('#drawer').hidden = true;
+    $('#backdrop').hidden = true;
+  }
+
+  function renderDrawer(m) {
+    const ms = mapState(m);
+    const st = stageOf(m);
+    const enc = state.encounters.filter((x) => x.a.id === m.id || x.b.id === m.id);
+    const photos = (m.photos || []).map((p) => (state.urls[p] ? `<img src="${esc(state.urls[p])}" alt="" onerror="this.style.visibility='hidden'" />` : '<img alt="" style="visibility:hidden" />')).join('');
+    const kv = [
+      ['E-mail', esc(m.email || '—')],
+      ['Instagram', igLink(m.handle)],
+      ['Genre', esc(GENDER[m.gender] || '—')],
+      ['Cherche', esc(SEEKING[m.seeking] || '—')],
+      ['Âge', m.age ?? '—'],
+      ['Âge recherché', m.age_min ? `${m.age_min} à ${m.age_max} ans` : '—'],
+      ['École', esc(m.school || '—')],
+      ['Intention', esc(INTENT[m.intent] || '—')],
+      ['Profil de date', esc(m.persona || '—')],
+      ['Parrain', esc(m.referrer || '—')],
+      ['Connexion', esc(m.provider === 'apple' ? 'Apple' : m.provider === 'email' ? 'E-mail' : m.provider || '—')],
+      ['Compte créé', when(m.created_at)],
+      ['Inscrit', m.onboarding_completed_at ? when(m.onboarding_completed_at) : `Non, bloqué : ${esc(STAGE_LABELS[st])}`],
+      ['Dernière activité', ago(m.last_active_at)],
+      ['Carte', esc(ms.label)],
+      ['Position', m.has_location ? 'Oui' : 'Non'],
+      ['Accès', esc(m.access_status)],
+      ['Modération', esc(m.moderation_status)],
+      ['Vérification', esc(m.verification_status || '—')],
+      ['Messages envoyés', num(m.messages_sent)],
+    ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    const wishes = (m.wishes || []).map((w) =>
+      `<div class="list-item">${esc(w.text)}<div class="faint">${esc(INTENT[w.intent] || '')}${w.intent ? ' · ' : ''}${when(w.created_at)}</div></div>`).join('');
+    const answers = Object.entries(m.answers || {}).map(([k, v]) => {
+      const q = QUESTIONS[k];
+      return `<dt>${esc(q ? q.title : k)}</dt><dd>${esc(q ? q.options[v] || v : v)}</dd>`;
+    }).join('');
+    const matches = enc.map((x) => {
+      const other = x.a.id === m.id ? x.b : x.a;
+      return `<div class="list-item"><div class="who">${avatar(other.thumb, other.gender, 32)}<div class="id"><b>${esc(other.first_name || '—')}</b><div>${esc(shortDay(x.run_date))} · ${esc(STATUS_LABELS[x.status] || x.status)}${x.score != null ? ` · ${Math.round(x.score * 100)} %` : ''}</div></div></div></div>`;
+    }).join('');
+
+    const d = $('#drawer');
+    d.innerHTML = `
+      <div class="drawer-head">${avatar(m.thumb, m.gender, 56)}<div><h3>${esc(m.first_name || 'Sans prénom')}${m.age ? `, ${m.age}` : ''}</h3><div class="muted">${igLink(m.handle)}${m.school ? ` · ${esc(m.school)}` : ''}</div></div><button class="btn close" id="close">Fermer</button></div>
+      ${photos ? `<div class="photos">${photos}</div>` : ''}
+      ${m.bio ? `<section><h4>Bio</h4><div>${esc(m.bio)}</div></section>` : ''}
+      <section><h4>${plural((m.wishes || []).length, 'vœu', 'vœux')}</h4>${wishes || '<div class="faint">Aucun.</div>'}</section>
+      <section><h4>${plural(enc.length, 'match', 'matchs')}</h4>${matches || '<div class="faint">Aucun.</div>'}</section>
+      <section><h4>Infos</h4><dl class="kv">${kv}</dl></section>
+      <section><h4>${plural(Object.keys(m.answers || {}).length, 'réponse', 'réponses')}</h4>${answers ? `<dl class="kv">${answers}</dl>` : '<div class="faint">Aucune.</div>'}</section>`;
+    d.hidden = false;
+    $('#backdrop').hidden = false;
+    $('#close').onclick = closeDrawer;
+  }
+
+  // ---------- Rencontres ----------
+  function renderMatches() {
+    const f = state.matches;
+    const today = state.dash.today;
+    let list = visibleEncounters(f.team);
+    if (f.filter === 'tonight') list = list.filter((x) => x.run_date === today);
+    if (f.filter === 'live') list = list.filter((x) => ['scheduled', 'revealed', 'chatting'].includes(x.status));
+    if (f.filter === 'talked') list = list.filter((x) => x.first_message_at);
+    if (f.filter === 'met') list = list.filter((x) => x.met_at);
+    if (f.filter === 'over') list = list.filter((x) => /^expired|closed/.test(x.status));
+    const FILTERS = [['all', 'Toutes'], ['tonight', 'Ce soir'], ['live', 'En cours'], ['talked', 'Ont parlé'], ['met', 'Vus en vrai'], ['over', 'Terminées']];
+
+    const byDay = new Map();
+    for (const x of list) {
+      if (!byDay.has(x.run_date)) byDay.set(x.run_date, []);
+      byDay.get(x.run_date).push(x);
+    }
+    const person = (p) =>
+      `<div class="who" data-person="${esc(p.id)}">${avatar(p.thumb, p.gender, 44)}<div class="id"><b>${esc(p.first_name || '—')}${p.age ? `, ${p.age}` : ''}</b><div>${igLink(p.handle)}${p.school ? ` · ${esc(p.school)}` : ''}</div></div></div>`;
+    const card = (x) => {
+      const before = new Date(x.reveal_at) > new Date();
+      const first = x.first_message_at
+        ? when(x.first_message_at)
+        : before ? 'pas encore révélé' : x.status === 'expired_no_message' ? 'aucun' : `aucun, expire le ${when(x.first_message_deadline)}`;
+      const plan = x.plan ? `${when(x.plan.scheduled_at)}${x.plan.place ? ` · ${esc(x.plan.place)}` : ''}` : '—';
+      return `<div class="match">
+        <div class="pair">${person(x.a)}<span class="amp">avec</span>${person(x.b)}</div>
+        ${x.why ? `<p class="why">${esc(x.why)}</p>` : ''}
+        <div class="facts">
+          <div><span>Statut</span>${esc(STATUS_LABELS[x.status] || x.status)}</div>
+          <div><span>Compatibilité</span>${x.score != null ? `${Math.round(x.score * 100)} %` : '—'}</div>
+          <div><span>Révélation</span>${when(x.reveal_at)}</div>
+          <div><span>Type</span>${esc(KIND_LABELS[x.kind] || x.kind)}</div>
+          <div><span>Premier message</span>${first}</div>
+          <div><span>Messages</span>${esc(x.a.first_name || 'A')} ${num(x.messages_a)} · ${esc(x.b.first_name || 'B')} ${num(x.messages_b)}</div>
+          <div><span>Dernier message</span>${ago(x.last_message_at)}</div>
+          <div><span>Date prévu</span>${plan}</div>
+          <div><span>Vus en vrai</span>${x.met_at ? when(x.met_at) : '—'}</div>
+          <div><span>On se revoit ?</span>${esc(x.a.first_name || 'A')} ${yesNo(x.a.see_again)} · ${esc(x.b.first_name || 'B')} ${yesNo(x.b.see_again)}</div>
+        </div>
+      </div>`;
+    };
+    const body = list.length
+      ? [...byDay.entries()].map(([day, xs]) =>
+          `<div class="day-head">${esc(longDay(day))} · ${plural(xs.length, 'match', 'matchs')}</div><div class="grid matches">${xs.map(card).join('')}</div>`).join('')
+      : '<p class="empty">Aucune rencontre.</p>';
+
+    $('#view').innerHTML = `
+      <div class="controls">
+        <div class="seg" id="mfilter">${FILTERS.map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === f.filter}">${l}</button>`).join('')}</div>
+        <label class="check"><input type="checkbox" id="mteam"${f.team ? ' checked' : ''} /> Comptes équipe</label>
+        <span class="total">${plural(list.length, 'rencontre', 'rencontres')}</span>
+      </div>
+      <div id="mlist">${body}</div>`;
+    $('#mfilter').onclick = (e) => {
+      const k = e.target.closest('button')?.dataset.k;
+      if (k) { f.filter = k; renderMatches(); }
+    };
+    $('#mteam').onchange = (e) => { f.team = e.target.checked; renderMatches(); };
+    $('#mlist').onclick = (e) => {
+      if (e.target.closest('a')) return;
+      const p = e.target.closest('[data-person]');
+      if (p) openDrawer(p.dataset.person);
+    };
+  }
+
+  // ---------- Navigation, infobulles, actualisation ----------
+  function setTab(tab) {
+    state.tab = tab;
+    history.replaceState(null, '', tab === 'overview' ? location.pathname : `#${tab === 'people' ? 'profils' : 'rencontres'}`);
+    if (state.dash) render();
+    window.scrollTo(0, 0);
+  }
+  $('#tabs').onclick = (e) => {
+    const t = e.target.closest('button')?.dataset.tab;
+    if (t) setTab(t);
+  };
+  state.tab = location.hash === '#profils' ? 'people' : location.hash === '#rencontres' ? 'matches' : 'overview';
+  $('#reload').onclick = load;
+  $('#backdrop').onclick = closeDrawer;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+  const tip = $('#tip');
+  function moveTip(e) {
+    const pad = 12;
+    const r = tip.getBoundingClientRect();
+    let x = e.clientX + pad, y = e.clientY + pad;
+    if (x + r.width > innerWidth - 8) x = e.clientX - r.width - pad;
+    if (y + r.height > innerHeight - 8) y = e.clientY - r.height - pad;
+    tip.style.left = `${Math.max(8, x)}px`;
+    tip.style.top = `${Math.max(8, y)}px`;
+  }
+  document.addEventListener('pointermove', (e) => {
+    const t = e.target.closest && e.target.closest('[data-tip]');
+    if (!t) { tip.hidden = true; return; }
+    if (tip.textContent !== t.dataset.tip) tip.textContent = t.dataset.tip;
+    tip.hidden = false;
+    moveTip(e);
+  });
+  document.addEventListener('pointerleave', () => { tip.hidden = true; });
+
+  let resizeTimer;
+  addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (state.tab === 'overview' && state.dash) renderSeries(); }, 120);
+  });
+
+  // Toutes les minutes tant que la page est affichée, et au retour sur l'onglet.
+  setInterval(() => { if (document.visibilityState === 'visible' && state.dash) load(); }, 60_000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && state.loadedAt && Date.now() - state.loadedAt > 60_000) load();
+  });
+
+  load();
+</script>
+</body>
+</html>
