@@ -176,6 +176,8 @@
   .drawer-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
   .drawer-head h3 { margin: 0; font-size: 20px; }
   .drawer-head .close { margin-left: auto; }
+  .drawer-head .boost { margin-left: auto; }
+  .drawer-head .boost + .close { margin-left: 8px; }
   .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 18px; }
   .photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: var(--surface); }
   .drawer section { margin-bottom: 20px; }
@@ -732,7 +734,7 @@
 
     const d = $('#drawer');
     d.innerHTML = `
-      <div class="drawer-head">${avatar(m.thumb, m.gender, 56)}<div><h3>${esc(m.first_name || 'Sans prénom')}${m.age ? `, ${m.age}` : ''}</h3><div class="muted">${igLink(m.handle)}${m.school ? ` · ${esc(m.school)}` : ''}</div></div><button class="btn close" id="close">Fermer</button></div>
+      <div class="drawer-head">${avatar(m.thumb, m.gender, 56)}<div><h3>${esc(m.first_name || 'Sans prénom')}${m.age ? `, ${m.age}` : ''}</h3><div class="muted">${igLink(m.handle)}${m.school ? ` · ${esc(m.school)}` : ''}</div></div><a class="btn boost" href="${esc(APP_URL)}admin/member?id=${encodeURIComponent(m.id)}" target="_blank" rel="noopener">Booster</a><button class="btn close" id="close">Fermer</button></div>
       ${photos ? `<div class="photos">${photos}</div>` : ''}
       ${m.bio ? `<section><h4>Bio</h4><div>${esc(m.bio)}</div></section>` : ''}
       <section><h4>${plural((m.wishes || []).length, 'vœu', 'vœux')}</h4>${wishes || '<div class="faint">Aucun.</div>'}</section>
