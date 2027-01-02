@@ -273,7 +273,7 @@
   const state = {
     tab: 'overview', dash: null, signups: null, encounters: [], urls: {}, signedAt: 0, loadedAt: null, loading: false,
     metric: 'signups', showTable: false,
-    people: { q: '', status: 'all', gender: 'all', sort: 'recent' },
+    people: { q: '', status: 'named', gender: 'all', sort: 'recent' },
     matches: { filter: 'all', team: false },
     drawer: null,
   };
@@ -295,6 +295,7 @@
   const hhmm = (d) => new Intl.DateTimeFormat('fr-FR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(d);
   const longDay = (iso) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(`${iso}T12:00:00Z`));
   const shortDay = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+  const parisDay = (iso) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit' }).format(new Date(iso));
   const ago = (d) => {
     if (!d) return '—';
     const s = (Date.now() - new Date(d).getTime()) / 1000;
@@ -450,7 +451,7 @@
       tile('Conversations', num(talked), `${pct(talked, enc.length)} % des matchs`),
       tile('Messages', num(d.chat.messages_total), `${num(d.chat.messages_today)} aujourd’hui`),
       tile('Vus en vrai', num(enc.filter((x) => x.met_at).length), 'validés par QR code'),
-      tile('Visites du site', num(site.visitors_today), `aujourd’hui · ${num(site.visitors_7d)} sur 7 jours`),
+      tile('Visites du site', num(site.visitors_total ?? site.visitors_7d), `${site.first_visit ? `depuis le ${parisDay(site.first_visit)} · ` : ''}${num(site.visitors_today)} aujourd’hui`),
       tile('Actifs', num(d.activity.today), `aujourd’hui · ${num(d.activity.online_now)} en ligne`),
       tile('WISH ME+', num(d.revenue.plus_active), plural(d.revenue.purchases_total, 'achat', 'achats')),
     ].join('');
@@ -601,6 +602,7 @@
     const { q, status, gender, sort } = state.people;
     const needle = q.trim().toLowerCase();
     let list = state.signups.members.filter((m) => (status === 'team' ? isTeam(m) : !isTeam(m)));
+    if (status === 'named') list = list.filter((m) => (m.first_name || '').trim());
     if (status === 'done') list = list.filter((m) => m.onboarding_completed_at);
     if (status === 'progress') list = list.filter((m) => !m.onboarding_completed_at);
     if (status === 'offmap') list = list.filter((m) => m.onboarding_completed_at && !mapState(m).ok);
@@ -626,7 +628,7 @@
     $('#view').innerHTML = `
       <div class="controls">
         <input type="search" id="q" placeholder="Prénom, @, école, e-mail, vœu" value="${esc(p.q)}" />
-        <select id="status">${opt('all', 'Tous', p.status)}${opt('done', 'Inscrits', p.status)}${opt('progress', 'Pas encore inscrits', p.status)}${opt('offmap', 'Inscrits absents de la carte', p.status)}${opt('team', 'Comptes équipe', p.status)}</select>
+        <select id="status">${opt('named', 'Avec prénom', p.status)}${opt('all', 'Tous, même sans prénom', p.status)}${opt('done', 'Inscrits', p.status)}${opt('progress', 'Pas encore inscrits', p.status)}${opt('offmap', 'Inscrits absents de la carte', p.status)}${opt('team', 'Comptes équipe', p.status)}</select>
         <select id="gender">${opt('all', 'Hommes et femmes', p.gender)}${opt('man', 'Hommes', p.gender)}${opt('woman', 'Femmes', p.gender)}${opt('other', 'Autre', p.gender)}</select>
         <select id="sort">${opt('recent', 'Plus récents', p.sort)}${opt('active', 'Dernière activité', p.sort)}${opt('progress', 'Plus avancés', p.sort)}${opt('name', 'Prénom', p.sort)}</select>
         <span class="total" id="total"></span>
